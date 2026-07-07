@@ -140,8 +140,7 @@ function render(){
     `<span>Estudiantes: <b>${students.length}</b></span>`+
     `<span>Turnos: <b>${E.TOTAL_TURNS}</b></span>`+
     `<span>Prácticas: <b>${E.TOTAL_PRACTICES}</b> · Evaluaciones: <b>${E.TOTAL_TURNS-E.TOTAL_PRACTICES}</b></span>`+
-    `<span class="${val.ok?'ok':'bad'}">${val.ok?'✔ Validación correcta':'⚠ '+val.issues.length+' observaciones'}</span>`+
-    `<span class="${val.gatingOK?'ok':'bad'}">${val.gatingOK?'✔ Pruebas bloqueadas hasta turno '+(val.groupFirstEval+1):'⚠ bloqueo incumplido'}</span>`;
+    `<span class="${val.ok?'ok':'bad'}">${val.ok?'✔ Todos completan su malla':'⚠ '+val.issues.length+' observaciones'}</span>`;
 
   // Legend
   document.getElementById('legend').innerHTML =
@@ -171,12 +170,20 @@ function render(){
   h += '</tbody>';
   t.innerHTML = h;
 
+  // Tabla de carga diaria por módulo
+  const loadTbl = val.stats.map(st=>
+    `<tr><td style="text-align:left"><span class="modtag" style="background:${COLORS[st.id]}"></span>${st.label}</td>`+
+    `<td>${st.avg}</td><td>${st.max}</td><td>${st.evalDays}</td></tr>`).join('');
   const issues = val.issues.slice(0,8).map(x=>'• '+x).join('<br>');
   document.getElementById('foot').innerHTML =
-    `<b>Reglas aplicadas:</b> régimen día–día–libre–libre · Familiarización en el turno 1 para todos · rotación de puestos por cuadrado latino ·
-     las 6 evaluaciones se ubican en los turnos finales (${val.groupFirstEval+1}–${E.TOTAL_TURNS}) porque ninguna prueba puede rendirse
-     hasta que <b>todo el grupo</b> completó las prácticas de ese módulo.` +
-    (val.ok?'' : `<br><br><span class="bad"><b>Observaciones:</b><br>${issues}</span>`);
+    `<b>Reglas aplicadas:</b> régimen día–día–libre–libre · Familiarización solo en el turno 1 · el resto escalonado ·
+     cada estudiante rinde la prueba de un módulo apenas termina sus prácticas de ese módulo ·
+     las evaluaciones se reparten de forma progresiva (no todas el mismo día) · Ejercicios prácticos no arranca antes del turno ${E.CFG.ejeStart}.`+
+    `<br><br><b>Carga diaria por módulo</b> (promedio de personas por turno, máximo y en cuántos días distintos hay pruebas):`+
+    `<table style="margin-top:6px;font-size:12px"><thead><tr>`+
+    `<th style="text-align:left">Módulo</th><th>Prom/día</th><th>Máx/día</th><th>Días con prueba</th></tr></thead>`+
+    `<tbody>${loadTbl}</tbody></table>`+
+    (val.ok?'' : `<br><span class="bad"><b>Observaciones:</b><br>${issues}</span>`);
 }
 
 function exportXlsx(){
