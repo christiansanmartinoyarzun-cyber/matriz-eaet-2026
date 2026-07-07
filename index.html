@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matriz EAET 2026 · Administración del Recurso Humano</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#111c34; --card:#16233f; --line:#26365c;
+    --fg:#e8eefc; --muted:#93a4c6; --accent:#3b82f6; --accent2:#22c55e;
+    --eval:#f43f5e; --evalbg:#3a1524; --fam:#334155;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--fg);}
+  header{padding:20px 24px;background:linear-gradient(120deg,#0b1226,#16233f);border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:20px;letter-spacing:.3px}
+  header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+  .wrap{padding:18px 24px;max-width:100%}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:var(--panel);
+    padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+  .fld{display:flex;flex-direction:column;gap:4px}
+  .fld label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  select,input,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg)}
+  button{cursor:pointer;border-color:var(--accent);background:var(--accent);font-weight:600}
+  button.secondary{background:var(--card);border-color:var(--line);color:var(--fg)}
+  button:hover{filter:brightness(1.08)}
+  .stat{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 14px;color:var(--muted);font-size:13px}
+  .stat b{color:var(--fg)}
+  .ok{color:var(--accent2)} .bad{color:var(--eval)}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  .chip{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+  .chip.ev{border-color:var(--eval);color:#fda4b8;background:var(--evalbg)}
+  .tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:75vh}
+  table{border-collapse:separate;border-spacing:0;font-size:11.5px;white-space:nowrap}
+  th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 8px}
+  thead th{position:sticky;top:0;background:#0d1730;z-index:3;text-align:center}
+  thead tr.dates th{top:0}
+  thead tr.turns th{top:34px;color:var(--muted);font-weight:500}
+  td.name,th.name{position:sticky;left:0;background:var(--card);z-index:2;text-align:left;min-width:210px;max-width:210px;
+    overflow:hidden;text-overflow:ellipsis}
+  thead th.name{z-index:4;background:#0d1730}
+  td.sq,th.sq{position:sticky;left:210px;background:var(--card);z-index:2;text-align:center;min-width:34px}
+  thead th.sq{z-index:4;background:#0d1730}
+  tr:hover td{background:#1a2947}
+  tr:hover td.name,tr:hover td.sq{background:#1f3157}
+  td.ev{background:var(--evalbg);color:#fecdd6;font-weight:600}
+  td.fam{background:var(--fam);color:#e2e8f0;font-style:italic}
+  .modtag{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .foot{color:var(--muted);font-size:12px;margin-top:14px;line-height:1.6}
+  .hidden{display:none}
+  .pill{padding:2px 8px;border-radius:20px;font-size:11px;background:var(--card);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Matriz EAET 2026 · Administración del Recurso Humano en Terreno</h1>
+  <p>Rotación automática día–día / libre–libre · turnos 08:00–20:00 · evaluación como último turno de cada módulo con bloqueo de grupo.</p>
+</header>
+
+<div class="wrap">
+  <div class="controls">
+    <div class="fld">
+      <label>Grupo</label>
+      <select id="grupo">
+        <option value="grupo1">Grupo 1</option>
+        <option value="grupo2">Grupo 2</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label>Escuadra</label>
+      <select id="squad"><option value="">Todas</option></select>
+    </div>
+    <div class="fld">
+      <label>Inicio Grupo 1</label>
+      <input type="date" id="start1" value="2026-01-05">
+    </div>
+    <div class="fld">
+      <label>Inicio Grupo 2</label>
+      <input type="date" id="start2" value="2026-01-07">
+    </div>
+    <div class="fld">
+      <label>Buscar estudiante</label>
+      <input type="text" id="search" placeholder="apellido…">
+    </div>
+    <button id="gen">Generar matriz</button>
+    <button id="xlsx" class="secondary">Exportar a Excel</button>
+    <button id="print" class="secondary">Imprimir</button>
+    <div class="fld">
+      <label>Cargar otra nómina (.xlsx)</label>
+      <input type="file" id="file" accept=".xlsx">
+    </div>
+  </div>
+
+  <div class="stat" id="stat"></div>
+  <div class="legend" id="legend"></div>
+  <div class="tablebox"><table id="matrix"></table></div>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script src="roster.js"></script>
+<script src="scheduler.js"></script>
+<script>
+const E = window.EAET;
+const COLORS = {FAM:'#94a3b8',PAS:'#3b82f6',CTRL:'#a855f7',PCA:'#f59e0b',CAR:'#14b8a6',BHS:'#ec4899',EJE:'#84cc16'};
+let CURRENT = {grid:null, students:null, dates:null, group:'grupo1'};
+
+function rosterFor(group){ return (window.ROSTER[group]||[]).map((s,idx)=>({...s, idx})); }
+
+function fillSquads(){
+  const g = document.getElementById('grupo').value;
+  const sq = [...new Set(rosterFor(g).map(s=>s.squad).filter(Boolean))].sort();
+  const sel = document.getElementById('squad');
+  sel.innerHTML = '<option value="">Todas</option>' + sq.map(s=>`<option value="${s}">AVSEC ${s}</option>`).join('');
+}
+
+function build(){
+  const group = document.getElementById('grupo').value;
+  CURRENT.group = group;
+  const students = rosterFor(group);
+  const startISO = document.getElementById(group==='grupo1'?'start1':'start2').value;
+  const grid  = E.generateMatrix(students);
+  const dates = E.workDates(startISO, E.TOTAL_TURNS);
+  const val   = E.validate(grid);
+  CURRENT = {grid, students, dates, group, val};
+  render();
+}
+
+function render(){
+  const {grid, students, dates, val} = CURRENT;
+  const squadF  = document.getElementById('squad').value;
+  const search  = document.getElementById('search').value.trim().toUpperCase();
+
+  // Stats
+  const s = document.getElementById('stat');
+  s.innerHTML =
+    `<span>Grupo: <b>${CURRENT.group==='grupo1'?'1':'2'}</b></span>`+
+    `<span>Estudiantes: <b>${students.length}</b></span>`+
+    `<span>Turnos: <b>${E.TOTAL_TURNS}</b></span>`+
+    `<span>Prácticas: <b>${E.TOTAL_PRACTICES}</b> · Evaluaciones: <b>${E.TOTAL_TURNS-E.TOTAL_PRACTICES}</b></span>`+
+    `<span class="${val.ok?'ok':'bad'}">${val.ok?'✔ Validación correcta':'⚠ '+val.issues.length+' observaciones'}</span>`+
+    `<span class="${val.gatingOK?'ok':'bad'}">${val.gatingOK?'✔ Pruebas bloqueadas hasta turno '+(val.groupFirstEval+1):'⚠ bloqueo incumplido'}</span>`;
+
+  // Legend
+  document.getElementById('legend').innerHTML =
+    E.MODULES.map(m=>`<span class="chip"><span class="modtag" style="background:${COLORS[m.id]}"></span>${m.label}</span>`).join('')
+    + `<span class="chip ev">Evaluación (PRUEBA)</span>`;
+
+  // Table
+  const t = document.getElementById('matrix');
+  let h = '<thead>';
+  h += '<tr class="dates"><th class="name">Estudiante</th><th class="sq">Esc.</th>';
+  dates.forEach(d=> h += `<th>${E.fmtDate(d)}</th>`);
+  h += '</tr><tr class="turns"><th class="name"></th><th class="sq"></th>';
+  for(let i=0;i<E.TOTAL_TURNS;i++) h += `<th>T${i+1}</th>`;
+  h += '</tr></thead><tbody>';
+
+  students.forEach((st,i)=>{
+    if(squadF && st.squad!==squadF) return;
+    if(search && !st.name.toUpperCase().includes(search)) return;
+    h += `<tr><td class="name" title="${st.name}">${st.n}. ${st.name}</td><td class="sq">${st.squad||''}</td>`;
+    grid[i].forEach(c=>{
+      const cls = c.evalT?'ev':(c.mod==='FAM'?'fam':'');
+      const dot = `<span class="modtag" style="background:${COLORS[c.mod]}"></span>`;
+      h += `<td class="${cls}">${dot}${c.text}</td>`;
+    });
+    h += '</tr>';
+  });
+  h += '</tbody>';
+  t.innerHTML = h;
+
+  const issues = val.issues.slice(0,8).map(x=>'• '+x).join('<br>');
+  document.getElementById('foot').innerHTML =
+    `<b>Reglas aplicadas:</b> régimen día–día–libre–libre · Familiarización en el turno 1 para todos · rotación de puestos por cuadrado latino ·
+     las 6 evaluaciones se ubican en los turnos finales (${val.groupFirstEval+1}–${E.TOTAL_TURNS}) porque ninguna prueba puede rendirse
+     hasta que <b>todo el grupo</b> completó las prácticas de ese módulo.` +
+    (val.ok?'' : `<br><br><span class="bad"><b>Observaciones:</b><br>${issues}</span>`);
+}
+
+function exportXlsx(){
+  if(!window.ROSTER) return;
+  const wb = XLSX.utils.book_new();
+  ['grupo1','grupo2'].forEach(group=>{
+    const students = rosterFor(group);
+    const startISO = document.getElementById(group==='grupo1'?'start1':'start2').value;
+    const grid  = E.generateMatrix(students);
+    const dates = E.workDates(startISO, E.TOTAL_TURNS);
+    const aoa=[];
+    aoa.push(['','','ESTUDIANTE', ...dates.map(d=>E.fmtDate(d))]);
+    aoa.push(['ESC.','N°','', ...dates.map((_,i)=>'T'+(i+1))]);
+    students.forEach((st,i)=>{
+      aoa.push([st.squad||'', st.n, st.name, ...grid[i].map(c=>c.text)]);
+    });
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols']=[{wch:6},{wch:5},{wch:28}, ...dates.map(()=>({wch:26}))];
+    XLSX.utils.book_append_sheet(wb, ws, group==='grupo1'?'GRUPO 1':'GRUPO 2');
+  });
+  XLSX.writeFile(wb, 'Matriz_EAET_2026.xlsx');
+}
+
+// Cargar otra nómina desde xlsx (hoja GRUPOS EAET, mismo formato)
+document.getElementById('file').addEventListener('change', e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=ev=>{
+    const wb=XLSX.read(new Uint8Array(ev.target.result),{type:'array'});
+    const ws=wb.Sheets['GRUPOS EAET']||wb.Sheets[wb.SheetNames[0]];
+    const rows=XLSX.utils.sheet_to_json(ws,{header:1});
+    const parse=(numC,nameC,sqC)=>{
+      const arr=[]; let squad=null;
+      for(let r=2;r<rows.length;r++){
+        const sv=(rows[r]||[])[sqC];
+        if(sv&&String(sv).toUpperCase().startsWith('AVSEC')) squad=String(sv).replace(/avsec/i,'').trim();
+        const nm=(rows[r]||[])[nameC];
+        if(nm&&String(nm).trim()) arr.push({n:(rows[r]||[])[numC]||arr.length+1,name:String(nm).trim(),squad});
+      }
+      return arr;
+    };
+    window.ROSTER={grupo1:parse(1,2,0), grupo2:parse(4,5,8)};
+    fillSquads(); build();
+    alert('Nómina cargada: G1='+window.ROSTER.grupo1.length+' · G2='+window.ROSTER.grupo2.length);
+  };
+  rd.readAsArrayBuffer(f);
+});
+
+document.getElementById('gen').onclick=build;
+document.getElementById('xlsx').onclick=exportXlsx;
+document.getElementById('print').onclick=()=>window.print();
+document.getElementById('grupo').onchange=()=>{fillSquads();build();};
+['squad','search'].forEach(id=>document.getElementById(id).oninput=()=>CURRENT.grid&&render());
+
+fillSquads();
+build();
+</script>
+</body>
+</html>
