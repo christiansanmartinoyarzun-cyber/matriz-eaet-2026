@@ -1,727 +1,1052 @@
-// Nómina EAET 2026 (extraída de PUESTOS DE TRABAJO EAET.xlsx, hoja GRUPOS EAET)
+// Nómina EAET 2026 · 174 estudiantes (90H/84M) repartidos aleatoriamente en 2 grupos con equilibrio de género y escuadras A-E.
+// Generado desde 'SECCIONES ASISTENCIAS.docx' (seed=2026).
 window.ROSTER = {
  "grupo1": [
   {
    "n": 1,
-   "name": "BENJAMIN AGUILAR MIRANDA",
-   "squad": "A"
+   "name": "ALEJANDRO JESÚS TORRES OLIVA",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 2,
-   "name": "JOSÉ LUIS CATALÁN LEÓN",
-   "squad": "A"
+   "name": "ANTONELLA ISIDORA PAREDES PIÑA",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 3,
-   "name": "RONALD MUÑOZ MEDINA",
-   "squad": "A"
+   "name": "ANTONELLA PAZ CARLOZA MENDOZA",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 4,
-   "name": "MARCELO OLIVARES FLORES",
-   "squad": "A"
+   "name": "CAMILO RUBÉN MARDONES ESPINOZA",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 5,
-   "name": "BASTIÁN DE LA CRUZ TREJO",
-   "squad": "A"
+   "name": "CARLA HELLEN MÜLLER BARROS",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 6,
-   "name": "NATTALY ÁLVAREZ MIRANDA",
-   "squad": "A"
+   "name": "CATALINA ALEJANDRA CERDA VÁSQUEZ",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 7,
-   "name": "IGNACIA ALVIAL ACUÑA",
-   "squad": "A"
+   "name": "CATALINA FERNANDA CASTILLO LA ROSA",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 8,
-   "name": "CECILIA BARRIA CÁRDENAS",
-   "squad": "A"
+   "name": "DAMIAN MANUEL SERRANO GONZÁLEZ",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 9,
-   "name": "CONSTANZA CALDERÓN DIAZ",
-   "squad": "A"
+   "name": "FRANCISCO JAVIER ALEGRÍA SÁNCHEZ",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 10,
-   "name": "ESTEFANIA MUÑOZ MUÑOZ",
-   "squad": "A"
+   "name": "JOAQUÍN PATRICIO ALCALDE HORMAZÁBAL",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 11,
-   "name": "NICOLE ULLOA CÉSPEDES",
-   "squad": "A"
+   "name": "MARIO ESTEBAN MORALES GONZÁLEZ",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 12,
-   "name": "TATIANA CANCINO SUAZO",
-   "squad": "A"
+   "name": "MATÍAS ALESSXANDER LLANCAO GALLEGOS",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 13,
-   "name": "CRISTÓBAL PARADA BASÁEZ",
-   "squad": "B"
+   "name": "OLIVER IVAN ALBERTO HERRERA GONZÁLEZ",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 14,
-   "name": "FABIAN ALARCÓN IBÁÑEZ",
-   "squad": "B"
+   "name": "PAULA ELIZABETH RUIZ VERA",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 15,
-   "name": "BASTIAN REITTER VALENZUELA",
-   "squad": "B"
+   "name": "RAQUEL AGUSTINA CUBILLOS SOLÍS",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 16,
-   "name": "JONATHAN LÓPEZ SALAS",
-   "squad": "B"
+   "name": "SERGIO ANDRÉS MÁRQUEZ DÍAZ",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 17,
-   "name": "MATÍAS ROZAS SILVA",
-   "squad": "B"
+   "name": "SOFÍA ALICIA NOVOA CONTRERAS",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 18,
-   "name": "EZEQUIEL SÁNCHEZ MARTÍNEZ",
-   "squad": "B"
+   "name": "VICENTE IGNACIO LÓPEZ CAÑETE",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 19,
-   "name": "LUIS ZAPATA PUELMA",
-   "squad": "B"
+   "name": "BELÉN PARGA MEDINA",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 20,
-   "name": "WLADIMIR TORRES GONZÁLEZ",
-   "squad": "B"
+   "name": "BENJAMÍN ADOLFO ARANCIBIA FERNÁNDEZ",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 21,
-   "name": "GENESIS ANTILAF RAIO",
-   "squad": "B"
+   "name": "BENJAMÍN IGNACIO CIFUENTES CID",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 22,
-   "name": "CONSTANZA CHÁVEZ RUBIO",
-   "squad": "B"
+   "name": "BRYAN DAVID UGARTE VALENZUELA",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 23,
-   "name": "ISIDORA GALEAS GÁLVEZ",
-   "squad": "B"
+   "name": "CATALINA CONSTANZA VALENCIA CRUZ",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 24,
-   "name": "CATALINA LETELIER FUENTES",
-   "squad": "B"
+   "name": "CONSTANZA MIREYA CONTRERAS GALLARDO",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 25,
-   "name": "YULIANA MARÍN CALDERÓN",
-   "squad": "B"
+   "name": "ESCARLET MARCELA MARILAF GARCÍA",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 26,
-   "name": "PAULINA MIRANDA ÁLVAREZ",
-   "squad": "B"
+   "name": "IGNACIA CONSTANZA PAINEMILLA CATRIL",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 27,
-   "name": "ISIDORA CISTERNAS MILLAR",
-   "squad": "B"
+   "name": "IGNACIO JAVIER TORRES PALMA",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 28,
-   "name": "CAMILA RIVEROS LEON",
-   "squad": "B"
+   "name": "JAVIERA AYLIN MUÑOZ LANDAETA",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 29,
-   "name": "LORENZA SALAZAR LEÓN",
-   "squad": "B"
+   "name": "MANUEL LIAN FRANCISCO JARA ILLESCA",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 30,
-   "name": "MEEYLING GONZÁLEZ GONZÁLEZ",
-   "squad": "B"
+   "name": "MATÍAS ALBERTO ESCOBAR CONTRERAS",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 31,
-   "name": "CHRISTIAN CORREA SAN MARTÍN",
-   "squad": "C"
+   "name": "MATÍAS ANDRE RAMÍREZ MAYA",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 32,
-   "name": "LUIS GONZÁLEZ MORA",
-   "squad": "C"
+   "name": "NICOLE MURIEL MATAMALA ESPINOZA",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 33,
-   "name": "ISMAEL MARAMBIO MORA",
-   "squad": "C"
+   "name": "NICOLÁS ANDRÉS PACHECO VERA",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 34,
-   "name": "DEYANIRA CARRASCO DERADO",
-   "squad": "C"
+   "name": "PABLO FERNANDO RISSO CONTRERAS",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 35,
-   "name": "CATALINA DÍAZ FUENTES",
-   "squad": "C"
+   "name": "SARAI AYLEN LEMUÑIR CORNEJO",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 36,
-   "name": "VALESKA MASÍAS ORELLANA",
-   "squad": "C"
+   "name": "VICENTE CRISTÓBAL BARRÍA FLORES",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 37,
-   "name": "CATALINA FERNANDEZ RIFFO",
-   "squad": "C"
+   "name": "AARON ANTONIO CONTRERAS BELTRÁN",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 38,
-   "name": "AMANDA LOBOS ÁVILA",
-   "squad": "C"
+   "name": "BRAYAN ALEXIS LAGOS VILLAGRÁN",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 39,
-   "name": "SUHEIL GLAVES OJEDA",
-   "squad": "C"
+   "name": "CARLOS JACK THOMPSON CUADRA",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 40,
-   "name": "PAULA GUTIERREZ RIQUELME",
-   "squad": "C"
+   "name": "FERNANDA PATRICIA CAROCA JOFRÉ",
+   "squad": "C",
+   "sex": "F"
   },
   {
    "n": 41,
-   "name": "BYRON GUZMÁN LÓPEZ",
-   "squad": "D"
+   "name": "GABRIEL ALEJANDRO ARENAS MIRANDA",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 42,
-   "name": "BENJAMÍN AYALA NUÑEZ",
-   "squad": "D"
+   "name": "GABRIEL ALEJANDRO SANTANDER FONSECA",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 43,
-   "name": "NICOLAS CAMPOS URBINA",
-   "squad": "D"
+   "name": "JONATHAN NICOLÁS BRAVO MUÑOZ",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 44,
-   "name": "JOSÉ MANZANARES RAMÍREZ",
-   "squad": "D"
+   "name": "JOSHUA NICOLÁS HERNÁNDEZ SÁNCHEZ",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 45,
-   "name": "VICENTE FARFÁN INOSTROZA",
-   "squad": "D"
+   "name": "MARTINA ANTHONELLA PIMENTEL LOBOS",
+   "squad": "C",
+   "sex": "F"
   },
   {
    "n": 46,
-   "name": "MAURO RODRÍGUEZ FARÍAS",
-   "squad": "D"
+   "name": "MARTÍN ANDRES GONZÁLEZ SASTRE",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 47,
-   "name": "JAVIER SÁEZ CÁRCAMO",
-   "squad": "D"
+   "name": "MARÍA FERNANDA SANTOS ADRIAZOLA",
+   "squad": "C",
+   "sex": "F"
   },
   {
    "n": 48,
-   "name": "NATACHA ALVARADO SOBARZO",
-   "squad": "D"
+   "name": "RICARDO PAOLO MONTENEGRO DE LA CUADRA",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 49,
-   "name": "LINDA AMAYA LÓPEZ",
-   "squad": "D"
+   "name": "ROMINA ALEJANDRA ARAYA VALENZUELA",
+   "squad": "C",
+   "sex": "F"
   },
   {
    "n": 50,
-   "name": "NATALIA CORTES CARO",
-   "squad": "D"
+   "name": "SOFIA PAZ LEYTON JIMÉNEZ",
+   "squad": "C",
+   "sex": "F"
   },
   {
    "n": 51,
-   "name": "JAVIERA HUALA MAIRA",
-   "squad": "D"
+   "name": "SOFÍA JAVIERA ARAVENA ALBORNOZ",
+   "squad": "C",
+   "sex": "F"
   },
   {
    "n": 52,
-   "name": "CAMILA PINO LUNCUMILLA",
-   "squad": "D"
+   "name": "VANNIA BELÉN VILCHES URIBE",
+   "squad": "C",
+   "sex": "F"
   },
   {
    "n": 53,
-   "name": "NATALIA VÁSQUEZ ARANDA",
-   "squad": "D"
+   "name": "WILSON ANDRÉS ESCOBAR QUENAYA",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 54,
-   "name": "SOPHIA FONSECA ARAVENA",
-   "squad": "D"
+   "name": "ANTONIO ALEXIS AROS GALDAMES",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 55,
-   "name": "FELIPE AGUILAR SOTO",
-   "squad": "E"
+   "name": "BELÉN PAMELA ALEJANDRA MARCHANT RODRÍGUEZ",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 56,
-   "name": "ISAIAS ALBARRÁN GARRIDO",
-   "squad": "E"
+   "name": "BENJAMÍN EDUARDO MENESES RETAMAL",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 57,
-   "name": "DANIEL AYALA NÚÑEZ",
-   "squad": "E"
+   "name": "CARLA NATHALIE VÉLIZ AGUIRRE",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 58,
-   "name": "IVÁN BUSTOS VILCHES",
-   "squad": "E"
+   "name": "CATALINA CONSTANZA FLORES VÁSQUEZ",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 59,
-   "name": "JEFERSON CÓRDOVA SOTO",
-   "squad": "E"
+   "name": "CONSTANZA BELÉN ARAYA LILLO",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 60,
-   "name": "FERNANDO GONZÁLEZ SILVA",
-   "squad": "E"
+   "name": "FELIPE URIAS MALDONADO DÍAZ",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 61,
-   "name": "MATIAS RODRIGUEZ BUSTOS",
-   "squad": "E"
+   "name": "ISIS JAVIERA RETAMAL MIRANDA",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 62,
-   "name": "YNGEVER SEPULVEDA CANALES",
-   "squad": "E"
+   "name": "JAVIERA ISIDORA ZEPEDA CÁRCAMO",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 63,
-   "name": "PAMELA PINO VALLADARES",
-   "squad": "E"
+   "name": "JUAN PABLO PALMA VÁSQUEZ",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 64,
-   "name": "VALENTINA MÉNDEZ MARIFIL",
-   "squad": "E"
+   "name": "LEA ANTONIA VALENTINA PALMA ARENAS",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 65,
-   "name": "CATALINA MORALES TIZNADO",
-   "squad": "E"
+   "name": "LUZ ESPERANZA ORTEGA VALENZUELA",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 66,
-   "name": "ALEXANDRA SCHAALE CUTURRUFO",
-   "squad": "E"
+   "name": "MATÍAS LEONARDO BADILLA NAVARRETE",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 67,
-   "name": "PALOMA SOTO PIZARRO",
-   "squad": "E"
+   "name": "NATALIA FRANCISCA SOLAR SANHUEZA",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 68,
-   "name": "JAVIERA TORRES ZAMORANO",
-   "squad": "E"
+   "name": "NICOLE MONSERRATT BENAVENTE QUEZADA",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 69,
-   "name": "PAZ VELÁSQUEZ BUSTOS",
-   "squad": "E"
+   "name": "STEICY ALEXIA ARDILES ARAYA",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 70,
-   "name": "MARCELA VERA PARRA",
-   "squad": "E"
+   "name": "STEPHANIE MACARENA FIGUEROA GARCÍA",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 71,
-   "name": "CARLOS CASTRO GONZALEZ",
-   "squad": "E"
+   "name": "ALIZON CAMILA LIZANA TORI",
+   "squad": "E",
+   "sex": "F"
   },
   {
    "n": 72,
-   "name": "SEBASTIAN GODOY DEL FIERRO",
-   "squad": "E"
+   "name": "BASTIÁN ARIEL ALARCÓN DÁVILA",
+   "squad": "E",
+   "sex": "M"
   },
   {
    "n": 73,
-   "name": "JOSE CHANCAY PICCOLINI",
-   "squad": "E"
+   "name": "CAMILA ANNELISS ARISMENDI TARA",
+   "squad": "E",
+   "sex": "F"
+  },
+  {
+   "n": 74,
+   "name": "ESTEBAN PATRICIO CHANDÍA PÉREZ",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 75,
+   "name": "FELIPE IGNACIO ACEVEDO GUTIÉRREZ",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 76,
+   "name": "FERNANDA ANTONIA FLORES RUBIO",
+   "squad": "E",
+   "sex": "F"
+  },
+  {
+   "n": 77,
+   "name": "FRANCISCA ANDREA CABRERA GONZÁLEZ",
+   "squad": "E",
+   "sex": "F"
+  },
+  {
+   "n": 78,
+   "name": "ISIDORA VALENTINA VENEGAS CAMPOS",
+   "squad": "E",
+   "sex": "F"
+  },
+  {
+   "n": 79,
+   "name": "JOSÉ BENJAMÍN VALLEJOS PÉREZ",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 80,
+   "name": "MARCO ANDRÉS ALEJANDRO SOTO SOLAR",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 81,
+   "name": "MARTÍN IVÁN FULLER MORALES",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 82,
+   "name": "MARÍA JOSÉ PARRA LECAROS",
+   "squad": "E",
+   "sex": "F"
+  },
+  {
+   "n": 83,
+   "name": "MAURICIO NICOLÁS VEGA FERREIRA",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 84,
+   "name": "MAXIMILIANO ENRIQUE AHUMADA MARTÍNEZ",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 85,
+   "name": "SEBASTIÁN MARCELO MANSILLA GALLEGOS",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 86,
+   "name": "THIARE FRANCISCA ARANCIBIA CASTRO",
+   "squad": "E",
+   "sex": "F"
+  },
+  {
+   "n": 87,
+   "name": "VICENTE ANDRÉS POLANCO SOTO",
+   "squad": "E",
+   "sex": "M"
   }
  ],
  "grupo2": [
   {
    "n": 1,
-   "name": "MATÍAS BUSTAMANTE BÓRQUEZ",
-   "squad": "A"
+   "name": "ALEXA ANTONIA TAPIA VILLAGRA",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 2,
-   "name": "GIOVANNI FREIRE TORRES",
-   "squad": "A"
+   "name": "ANTONIA ANASTASIA VERGARA ALVARADO",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 3,
-   "name": "NICOLAS LIZAMA ESPINOZA",
-   "squad": "A"
+   "name": "CLER ANDREA MUNDACA TAPIA",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 4,
-   "name": "JOAQUÍN HERNÁNDEZ VELÁSQUEZ",
-   "squad": "A"
+   "name": "DANIELA ANDREA VEAS CARVAJAL",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 5,
-   "name": "ENRIQUE GAJARDO ACEVEDO",
-   "squad": "A"
+   "name": "EMILIA VICTORIA ARCE CARRASCO",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 6,
-   "name": "ALEN RAMOS PEÑA",
-   "squad": "A"
+   "name": "EMILIO GABRIEL FIGUEROA MACÍAS",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 7,
-   "name": "VICENTE GÓMEZ ARANCIBIA",
-   "squad": "A"
+   "name": "EXEQUIEL IGNACIO TAPIA NEIDA",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 8,
-   "name": "NICOLÁS TAPIA TORO",
-   "squad": "A"
+   "name": "GENESIS NALLELY RUIZ OLIVERA",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 9,
-   "name": "CAMILA BARRERA BARRERA",
-   "squad": "A"
+   "name": "KONSTANZA ISIDORA ESCOBAR BUSTOS",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 10,
-   "name": "ANTONIA FATI TERONGO",
-   "squad": "A"
+   "name": "MARGARITA EDITH CAMPOS HORMAZÁBAL",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 11,
-   "name": "FRANCISCA BRIONES CONTRERAS",
-   "squad": "A"
+   "name": "MAXIMILIANO ALONSO PAREDES ARGEL",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 12,
-   "name": "TAID KIRSINGER CONCHA",
-   "squad": "A"
+   "name": "MELISSA CONSTANZA PINTRIMIL ITURRA",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 13,
-   "name": "JOSEFA ROMERO CASTRO",
-   "squad": "A"
+   "name": "NICOLÁS ALEJANDRO FUENTES SÁNCHEZ",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 14,
-   "name": "VERÓNICA SUAZO SÁNCHEZ",
-   "squad": "A"
+   "name": "PATRICIO ANDRÉS MANRÍQUEZ MONTIEL",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 15,
-   "name": "CATALINA RAMÍREZ CONCHA",
-   "squad": "A"
+   "name": "ROCÍO TATIANA OPAZO GODOY",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 16,
-   "name": "EDGAR ERIZ ESPINOZA",
-   "squad": "B"
+   "name": "ROMINA DANIELA JOFRÉ SAAVEDRA",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 17,
-   "name": "BENJAMIN GUTIÉRREZ MUÑOZ",
-   "squad": "B"
+   "name": "SEBASTIÁN ALEXIS VÁSQUEZ BASAURE",
+   "squad": "A",
+   "sex": "M"
   },
   {
    "n": 18,
-   "name": "TOMÁS JARA MUÑOZ",
-   "squad": "B"
+   "name": "SOFÍA BELÉN UGARTE CABELLO",
+   "squad": "A",
+   "sex": "F"
   },
   {
    "n": 19,
-   "name": "FELIPE OLIVA MIRANDA",
-   "squad": "B"
+   "name": "AMARO IVAN BAEZA SOTO",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 20,
-   "name": "GABRIELA VALENZUELA MORENO",
-   "squad": "B"
+   "name": "ANTONIA MACARENA MANRÍQUEZ PARRAGUEZ",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 21,
-   "name": "SANTIAGO DE SOUSA LLANTÉN",
-   "squad": "B"
+   "name": "CATALINA MONSERRATT CARRASCO MONTALVA",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 22,
-   "name": "MARIA FERNANDA RAMOS GUTIÉRREZ",
-   "squad": "B"
+   "name": "CONSTANZA DANAE CARDOZA ORTIZ",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 23,
-   "name": "GABRIELA CANALES NAVARRO",
-   "squad": "B"
+   "name": "DANILO ESTEBAN JESUS MOLINA SANHUEZA",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 24,
-   "name": "CLAUDIA OJEDA ALVARADO",
-   "squad": "B"
+   "name": "GIANCARLO FABIÁN MAYORGA FLORES",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 25,
-   "name": "DANIELA GODOY CARRIÓN",
-   "squad": "B"
+   "name": "ISIDORA FRANCISCA SARAIVA PARDO",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 26,
-   "name": "NATALIA MARTÍNEZ MARTÍNEZ",
-   "squad": "B"
+   "name": "JAZMIN ALEJANDRA MAMANI FERNÁNDEZ",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 27,
-   "name": "PAOLA ORELLANA HANSON",
-   "squad": "B"
+   "name": "JOSIAS EDUARDO JOFRÉ GARCÍA",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 28,
-   "name": "BELÉN PUNOÑANCO CAYUQUEO",
-   "squad": "B"
+   "name": "LUKAS FABIÁN BELFOR VALENZUELA CUADRA",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 29,
-   "name": "IGNACIO VARGAS GALLARDO",
-   "squad": "C"
+   "name": "MACARENA SOLEDAD FLORES MADRID",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 30,
-   "name": "IGNACIO IBARRA SEPÚLVEDA",
-   "squad": "C"
+   "name": "MARTÍN AMARU RODRÍGUEZ FARÍAS",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 31,
-   "name": "BENJAMIN NAVARRETE PLAZA",
-   "squad": "C"
+   "name": "MATÍAS PATRICIO ARAUZ PÉREZ",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 32,
-   "name": "JUAN CRISTÓBAL ZÚÑIGA FUENTES",
-   "squad": "C"
+   "name": "PAULETT LEMONY RIVEROS ROBLES",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 33,
-   "name": "MATIAS PÉREZ NÚÑEZ",
-   "squad": "C"
+   "name": "RAYEN MILLARAY AVENDAÑO MONCADA",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 34,
-   "name": "GARY QUISPE GUTIÉRREZ",
-   "squad": "C"
+   "name": "SEBASTIÁN ANDRÉS BÓRQUEZ URIBE",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 35,
-   "name": "ERIC RODRÍGUEZ VALENZUELA",
-   "squad": "C"
+   "name": "SEBASTIÁN IGNACIO VALDEBENITO OLAVE",
+   "squad": "B",
+   "sex": "M"
   },
   {
    "n": 36,
-   "name": "JOAQUÍN VEGA SOTO",
-   "squad": "C"
+   "name": "ÁMBAR NINETTE ALVARADO ALTAMIRANO",
+   "squad": "B",
+   "sex": "F"
   },
   {
    "n": 37,
-   "name": "MICHELLE CALDERÓN RIVERA",
-   "squad": "C"
+   "name": "ALONSO FELIPE VELÁSQUEZ GONZÁLEZ",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 38,
-   "name": "PAULA FICA LUCKEHEIDE",
-   "squad": "C"
+   "name": "ANTONELLA BELÉN HERNÁNDEZ CASTILLO",
+   "squad": "C",
+   "sex": "F"
   },
   {
    "n": 39,
-   "name": "JAVIERA ECHEVERRIA HERNÁNDEZ",
-   "squad": "C"
+   "name": "CONSTANZA CATALINA ISIDORA MANCILLA RUIZ",
+   "squad": "C",
+   "sex": "F"
   },
   {
    "n": 40,
-   "name": "DANIELA MEJÍAS FARÍAS",
-   "squad": "C"
+   "name": "DAVID NICOLÁS CALFULEO CORNEJO",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 41,
-   "name": "CECILIA PONCE PÉREZ",
-   "squad": "C"
+   "name": "FRANCISCA IGNACIA CONTRERAS ALARCÓN",
+   "squad": "C",
+   "sex": "F"
   },
   {
    "n": 42,
-   "name": "LUIS CÁCERES CÁCERES",
-   "squad": "C"
+   "name": "JASON ALFREDO GARRIDO OLAVE",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 43,
-   "name": "BIANCA VIDELA JIMÉNEZ",
-   "squad": "C"
+   "name": "JORGE ALEXANDER PÉREZ SOTO",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 44,
-   "name": "ELIA ARAVENA NEIRA",
-   "squad": "C"
+   "name": "MARCIAL EDUARDO LOYOLA ROJAS",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 45,
-   "name": "NICOLÁS AGUAYO MOYA",
-   "squad": "D"
+   "name": "MARTINA IGNACIA ROA OYANADEL",
+   "squad": "C",
+   "sex": "F"
   },
   {
    "n": 46,
-   "name": "SEBASTIAN BELLO POBLETE",
-   "squad": "D"
+   "name": "MELISSA RAIZA VEGA CATALÁN",
+   "squad": "C",
+   "sex": "F"
   },
   {
    "n": 47,
-   "name": "ALLAN SAAVEDRA NAVARRO",
-   "squad": "D"
+   "name": "PABLO SALVADOR AVENDAÑO MILLAPÁN",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 48,
-   "name": "JOSÉ ESPINOZA AMIGO",
-   "squad": "D"
+   "name": "RAPHAELLA GLADYS CAROLINA GARCÍA ESPINOZA",
+   "squad": "C",
+   "sex": "F"
   },
   {
    "n": 49,
-   "name": "DARÍO PÉREZ CATALÁN",
-   "squad": "D"
+   "name": "RENATO IGNACIO GUERRERO FARÍAS",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 50,
-   "name": "CARLOS LARA VILLA",
-   "squad": "D"
+   "name": "RUBÉN MARCOS MARTÍNEZ FIGUEROA",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 51,
-   "name": "FABIAN ARAYA OSORIO",
-   "squad": "D"
+   "name": "SEBASTIÁN IGNACIO IBARRA NÚÑEZ",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 52,
-   "name": "ANGIEL NAVARRETE ROJAS",
-   "squad": "D"
+   "name": "SEBASTIÁN IGNACIO MARTÍNEZ CORTÉS",
+   "squad": "C",
+   "sex": "M"
   },
   {
    "n": 53,
-   "name": "SAVKA LÓPEZ LARRONDO",
-   "squad": "D"
+   "name": "VALENTINA JACQUELINE FUENTES BINIMELIS",
+   "squad": "C",
+   "sex": "F"
   },
   {
    "n": 54,
-   "name": "MAYERLINE FAGERSTROM OYANEDEL",
-   "squad": "D"
+   "name": "ANGEL IGNACIO IRRAZABAL MORENO",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 55,
-   "name": "CONSTANZA LAGOS RABANAL",
-   "squad": "D"
+   "name": "BENJAMÍN ALEJANDRO CARVAJAL TAPIA",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 56,
-   "name": "ANTONIA GONZÁLEZ HARO",
-   "squad": "D"
+   "name": "CAMILA PAZ PEÑA NOVOA",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 57,
-   "name": "VICENTE CASTILLO CAMPOS",
-   "squad": "D"
+   "name": "DIEGO ALEJANDRO DELGADO DÍAZ",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 58,
-   "name": "AGUSTINA LEIVA BARRIA",
-   "squad": "D"
+   "name": "DIEGO ANDRÉS VALDIVIA HERNÁNDEZ",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 59,
-   "name": "ISABEAU ALARCÓN VILLALOBOS",
-   "squad": "D"
+   "name": "FERNANDA VALENTINA MERILES BERRÍOS",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 60,
-   "name": "MATIAS BELTRÁN MOREIRA",
-   "squad": "E"
+   "name": "FRANCO IVÁN ANANÍAS AVENDAÑO",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 61,
-   "name": "JOSÉ LÓPEZ URRUTIA",
-   "squad": "E"
+   "name": "JAVIERA ANDREA MANCILLA NORAMBUENA",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 62,
-   "name": "NICOLÁS REYES BELMAR",
-   "squad": "E"
+   "name": "JAVIERA CATALINA CÁCERES FLORES",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 63,
-   "name": "DARIKSON RODRÍGUEZ GALINDO",
-   "squad": "E"
+   "name": "JOAQUÍN ALFREDO GÁLVEZ OLIVARES",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 64,
-   "name": "JOICE CAYUPÁN MARAMBIO",
-   "squad": "E"
+   "name": "MARÍA JOSÉ LETELIER FUENTES",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 65,
-   "name": "CAMILA ESPINOZA TORO",
-   "squad": "E"
+   "name": "MATIAS ALEXIS TORRES MUÑOZ",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 66,
-   "name": "NATALIA IBARRA BAHAMONDES",
-   "squad": "E"
+   "name": "NADINE CATARINA SÁNCHEZ HERNÁNDEZ",
+   "squad": "D",
+   "sex": "F"
   },
   {
    "n": 67,
-   "name": "FABIOLA MARDONES OLGUÍN",
-   "squad": "E"
+   "name": "RAÚL ALEJANDRO RIQUELME FRITZ",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 68,
-   "name": "PILAR ROMERO ARUSTA",
-   "squad": "E"
+   "name": "REMIGIO ANDRÉS ASTORGA ESCOBEDO",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 69,
-   "name": "ISIDORA VERGARA GUTIERREZ",
-   "squad": "E"
+   "name": "VICENTE ANDRÉS BUSTOS NARVÁEZ",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 70,
-   "name": "AYLINE PÉREZ BULNES",
-   "squad": "E"
+   "name": "VICENTE ERNESTO MARDONES ESPINOZA",
+   "squad": "D",
+   "sex": "M"
   },
   {
    "n": 71,
-   "name": "CONSTANZA AMADE DONOSO",
-   "squad": "E"
+   "name": "ALEJANDRA ODETTE LINNEBRINK MARTÍNEZ",
+   "squad": "E",
+   "sex": "F"
+  },
+  {
+   "n": 72,
+   "name": "ANGELO FRANCO MIÑO FLORES",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 73,
+   "name": "BASTIÁN MAXIMILIANO ESPINOZA PALACIOS",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 74,
+   "name": "BENJAMÍN ALEJANDRO MARCHANT SEPÚLVEDA",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 75,
+   "name": "CAMILA MONSERRAT ACUÑA VALDEVENITO",
+   "squad": "E",
+   "sex": "F"
+  },
+  {
+   "n": 76,
+   "name": "CAMILA MURIEL HERNÁNDEZ ZAPATA",
+   "squad": "E",
+   "sex": "F"
+  },
+  {
+   "n": 77,
+   "name": "CRISTÓBAL ANDRÉS SALAZAR BARRIENTOS",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 78,
+   "name": "FERNANDO MATÍAS REYES HENRÍQUEZ",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 79,
+   "name": "FLORENCIA ANTONELLA GAUNA VERA",
+   "squad": "E",
+   "sex": "F"
+  },
+  {
+   "n": 80,
+   "name": "JAIRO RUBÉN CONTRERAS SANDOVAL",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 81,
+   "name": "MARCELA ANAÍS BRIONES MIRANDA",
+   "squad": "E",
+   "sex": "F"
+  },
+  {
+   "n": 82,
+   "name": "MARTINA IGNACIA ROJAS SAAVEDRA",
+   "squad": "E",
+   "sex": "F"
+  },
+  {
+   "n": 83,
+   "name": "MATILDA ANTONIA HENOCH GONZÁLEZ",
+   "squad": "E",
+   "sex": "F"
+  },
+  {
+   "n": 84,
+   "name": "MATÍAS IGNACIO SOTO CAMUS",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 85,
+   "name": "MAURO MARTÍN BAEZA CANCINO",
+   "squad": "E",
+   "sex": "M"
+  },
+  {
+   "n": 86,
+   "name": "MELANIE JESUS MOLINA GAJARDO",
+   "squad": "E",
+   "sex": "F"
+  },
+  {
+   "n": 87,
+   "name": "TOMÁS ESTEBAN MORALES OLGUÍN",
+   "squad": "E",
+   "sex": "M"
   }
  ]
 };
