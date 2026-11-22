@@ -1,0 +1,49 @@
+id: M4
+nombre: Inspección de la carga
+eval_manual: 4
+estado: vigente
+pauta_origen: "Pauta «Módulo III» · 11 indicadores · 44 pts · escala D/C/B/DF/I (4–0)"
+contexto: "Puesto de control de carga y bodegas de carga"
+competencias:
+  - id: C1
+    nombre: Control documental de la carga
+    resultado: "Realizar el control documental para el transporte de carga, correo, courier y mercancías peligrosas."
+    indicadores:
+      - {id: M4.1.1, tipo: procedimiento, critico: true, origen: [P3-4], texto: "Verifica la documentación de la carga en el puesto de control y en las bodegas (manifiesto, Anexo H y documentación complementaria de mercancías peligrosas, féretros, radiactivos, armas, etc.).", observa: "Con documentos reales o simulados: revisa uno a uno y detecta faltas."}
+      - {id: M4.1.2, tipo: conocimiento, origen: [P3-5], texto: "Indica los datos que contiene la declaración de seguridad del envío (Anexo H).", observa: "Enumera los campos del Anexo H sin consultar."}
+      - {id: M4.1.3, tipo: registro, origen: [P3-3], texto: "Completa los registros y formularios de carga aérea sin omisiones.", observa: "Formulario completo y consistente con la documentación revisada."}
+      - {id: M4.1.4, tipo: conocimiento, origen: [P3-9], texto: "Reconoce el tipo de usuario y las zonas de la credencial TICA conforme al lugar de fiscalización.", observa: "Repetido con M3 en la pauta original; se mantiene por trazabilidad (puede eliminarse)."}
+    comentarios:
+      mejorar: ["Revisar cada documento antes de autorizar el ingreso de la carga.", "Aprender los campos del Anexo H.", "Completar el formulario sin dejar campos vacíos."]
+      destacar: ["Detectó una inconsistencia documental a tiempo.", "Control documental ordenado y completo."]
+  - id: C2
+    nombre: Ingreso e inspección en bodegas
+    resultado: "Controlar e inspeccionar la carga, correo, courier y mercancías peligrosas."
+    indicadores:
+      - {id: M4.2.1, tipo: conocimiento, origen: [P3-6], texto: "Explica el procedimiento de inspección y revisión de ingreso a las bodegas por parte de los GGSS, según estado de alerta y tipo de bodega (importación / exportación).", observa: "Distingue qué cambia con el estado de alerta."}
+      - {id: M4.2.2, tipo: conocimiento, origen: [P3-7], texto: "Explica la inspección que realizan la agencia de carga y el explotador aéreo según la naturaleza del envío (p. ej., fruta, salmón, carga general).", observa: "Da al menos dos ejemplos de naturaleza de envío distinta."}
+      - {id: M4.2.3, tipo: conocimiento, origen: [P3-8], texto: "Explica y ejemplifica el procedimiento para cargas sobredimensionadas y exentas de inspección.", observa: "Explica el criterio de exención y qué control reemplaza a la inspección."}
+    comentarios:
+      mejorar: ["Diferenciar el procedimiento según el estado de alerta.", "Ejemplificar con casos reales de bodega."]
+      destacar: ["Explicó con ejemplos claros de distintos envíos."]
+  - id: C3
+    nombre: Instalaciones y medios tecnológicos
+    resultado: "Utilizar los medios tecnológicos y reconocer las áreas de la cadena de carga."
+    indicadores:
+      - {id: M4.3.1, tipo: conocimiento, origen: [P3-1], texto: "Explica el funcionamiento de los medios tecnológicos disponibles en el puesto de control de carga y en las bodegas.", observa: "Nombra los equipos y su uso."}
+      - {id: M4.3.2, tipo: conocimiento, origen: [P3-2], texto: "Indica la ubicación y reconoce por rubro las bodegas de carga (exportación, importación, courier, nacionales).", observa: "Recorrido en terreno: identifica cada bodega sin ayuda."}
+    comentarios:
+      mejorar: ["Memorizar la ubicación de cada bodega por rubro.", "Repasar los equipos del puesto de carga."]
+      destacar: ["Se orienta con seguridad entre las bodegas."]
+  - id: C4
+    nombre: Mercancías peligrosas
+    resultado: "Aplicar las medidas de control y segregación de mercancías peligrosas."
+    indicadores:
+      - {id: M4.4.1, tipo: conocimiento, origen: [P3-10], texto: "Indica la ubicación de las jaulas de mercancías peligrosas.", observa: "Las ubica en terreno sin ayuda."}
+      - {id: M4.4.2, tipo: procedimiento, critico: true, origen: [P3-11], texto: "Ejecuta la segregación correcta de MEP, identificando ejemplos de MEP incompatibles.", observa: "Con casos concretos: separa lo incompatible y justifica la decisión."}
+    comentarios:
+      mejorar: ["Repasar la tabla de incompatibilidades de MEP.", "Justificar cada decisión de segregación."]
+      destacar: ["Segregación correcta y bien fundamentada."]
+migrados_a_conductual: []
+notas_diseno:
+  - "La pauta original era casi totalmente oral («Explica…»). Se recomienda evaluar M4.1.1, M4.1.3 y M4.4.2 sobre documentos y casos reales o simulados, no solo por pregunta."

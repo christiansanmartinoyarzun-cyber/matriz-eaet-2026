@@ -1,0 +1,11 @@
+{
+  "clave": "CLAVE-DE-EJEMPLO",
+  "enviado_en": "2027-02-02T19:41:07-03:00",
+  "tipo": "incidente",
+  "alerta": "SI",
+  "alerta_asunto": "[EAET] Incidente GRAVE · ESTUDIANTE EJEMPLO DOS · 2027-02-04",
+  "alerta_html": "<p><b>ESTUDIANTE EJEMPLO DOS</b> (Grupo 1) · 2027-02-04</p><p>Incidente <b>grave</b>: No acata una instrucción del instructor</p><p>Se le indicó retomar el puesto y no lo hizo de inmediato.</p><p>Registrado por Instructor Ejemplo.</p>",
+  "destinatarios": "coordinacion@ejemplo.cl,jefatura@ejemplo.cl",
+  "v_eventos": "[[\"4088762358e84a70a455ef2cc75a2bf0\",\"2026-11-19T14:54:12.141-03:00\",\"incidente\",\"\",\"2027-02-04\",\"1\",16,\"G1-001\",\"M6\",\"Instructor Ejemplo\",\"{\\\"cat_id\\\":\\\"INC07\\\",\\\"texto\\\":\\\"No acata una instrucción del instructor\\\",\\\"gravedad\\\":\\\"grave\\\",\\\"descripcion\\\":\\\"Se le indicó retomar el puesto y no lo hizo de inmediato.\\\",\\\"conducta_id\\\":\\\"B13\\\"}\"]]",
+  "v_incidentes": "[[\"2027-02-04\",\"1\",\"G1-001\",\"ESTUDIANTE EJEMPLO DOS\",\"M6\",\"No acata una instrucción del instructor\",\"grave\",\"Se le indicó retomar el puesto y no lo hizo de inmediato.\",\"Instructor Ejemplo\"]]"
+}

@@ -1,0 +1,419 @@
+{
+  "name": "EAET Tablet",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": null,
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "parameters": [
+          {
+            "name": "hook",
+            "type": "hook:gateway-webhook",
+            "label": "Webhook",
+            "required": true
+          },
+          {
+            "name": "maxResults",
+            "type": "number",
+            "label": "Maximum number of results"
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "mapper": null,
+      "filter": {
+        "name": "Clave válida",
+        "conditions": [
+          [
+            {
+              "a": "{{1.clave}}",
+              "b": "CAMBIAR_CLAVE",
+              "o": "text:equal"
+            }
+          ]
+        ]
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 3,
+              "module": "google-email:sendAnEmail",
+              "version": 4,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "to": "{{split(1.destinatarios; \",\")}}",
+                "subject": "{{1.asunto}}",
+                "contentType": "html",
+                "content": "{{1.informe_html}}"
+              },
+              "filter": {
+                "name": "A · Informe de cierre",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.tipo}}",
+                      "b": "cierre_turno",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": -450
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:makeAPICall",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "url": "/spreadsheets/ID_DEL_LIBRO_DE_GOOGLE_SHEETS/values/eventos:append",
+                "method": "POST",
+                "headers": [],
+                "qs": [
+                  {
+                    "key": "valueInputOption",
+                    "value": "RAW"
+                  },
+                  {
+                    "key": "insertDataOption",
+                    "value": "INSERT_ROWS"
+                  }
+                ],
+                "body": "{\"majorDimension\":\"ROWS\",\"values\":{{1.v_eventos}}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": -225
+                }
+              },
+              "filter": {
+                "name": "B · Historial (cierre y respaldo)",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.tipo}}",
+                      "b": "cierre_turno",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{1.v_eventos}}",
+                      "o": "exist"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{1.tipo}}",
+                      "b": "respaldo",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{1.v_eventos}}",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "google-sheets:makeAPICall",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "url": "/spreadsheets/ID_DEL_LIBRO_DE_GOOGLE_SHEETS/values/hoja_vida:append",
+                "method": "POST",
+                "headers": [],
+                "qs": [
+                  {
+                    "key": "valueInputOption",
+                    "value": "RAW"
+                  },
+                  {
+                    "key": "insertDataOption",
+                    "value": "INSERT_ROWS"
+                  }
+                ],
+                "body": "{\"majorDimension\":\"ROWS\",\"values\":{{1.v_hoja_vida}}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 0
+                }
+              },
+              "filter": {
+                "name": "C · Hoja de vida",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.tipo}}",
+                      "b": "cierre_turno",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{1.v_hoja_vida}}",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "google-sheets:makeAPICall",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "url": "/spreadsheets/ID_DEL_LIBRO_DE_GOOGLE_SHEETS/values/evaluaciones:append",
+                "method": "POST",
+                "headers": [],
+                "qs": [
+                  {
+                    "key": "valueInputOption",
+                    "value": "RAW"
+                  },
+                  {
+                    "key": "insertDataOption",
+                    "value": "INSERT_ROWS"
+                  }
+                ],
+                "body": "{\"majorDimension\":\"ROWS\",\"values\":{{1.v_evaluaciones}}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 225
+                }
+              },
+              "filter": {
+                "name": "D · Evaluación cerrada",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.tipo}}",
+                      "b": "evaluacion_final",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{1.v_evaluaciones}}",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "id": 7,
+              "module": "google-sheets:makeAPICall",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "url": "/spreadsheets/ID_DEL_LIBRO_DE_GOOGLE_SHEETS/values/eventos:append",
+                "method": "POST",
+                "headers": [],
+                "qs": [
+                  {
+                    "key": "valueInputOption",
+                    "value": "RAW"
+                  },
+                  {
+                    "key": "insertDataOption",
+                    "value": "INSERT_ROWS"
+                  }
+                ],
+                "body": "{\"majorDimension\":\"ROWS\",\"values\":{{1.v_eventos}}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 225
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 8,
+              "module": "google-sheets:makeAPICall",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "url": "/spreadsheets/ID_DEL_LIBRO_DE_GOOGLE_SHEETS/values/incidentes:append",
+                "method": "POST",
+                "headers": [],
+                "qs": [
+                  {
+                    "key": "valueInputOption",
+                    "value": "RAW"
+                  },
+                  {
+                    "key": "insertDataOption",
+                    "value": "INSERT_ROWS"
+                  }
+                ],
+                "body": "{\"majorDimension\":\"ROWS\",\"values\":{{1.v_incidentes}}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 450
+                }
+              },
+              "filter": {
+                "name": "E · Incidente",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.tipo}}",
+                      "b": "incidente",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{1.v_incidentes}}",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "id": 9,
+              "module": "google-sheets:makeAPICall",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "url": "/spreadsheets/ID_DEL_LIBRO_DE_GOOGLE_SHEETS/values/eventos:append",
+                "method": "POST",
+                "headers": [],
+                "qs": [
+                  {
+                    "key": "valueInputOption",
+                    "value": "RAW"
+                  },
+                  {
+                    "key": "insertDataOption",
+                    "value": "INSERT_ROWS"
+                  }
+                ],
+                "body": "{\"majorDimension\":\"ROWS\",\"values\":{{1.v_eventos}}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 450
+                }
+              }
+            },
+            {
+              "id": 10,
+              "module": "google-email:sendAnEmail",
+              "version": 4,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "to": "{{split(1.destinatarios; \",\")}}",
+                "subject": "{{1.alerta_asunto}}",
+                "contentType": "html",
+                "content": "{{1.alerta_html}}"
+              },
+              "filter": {
+                "name": "Solo si alerta = SI",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.alerta}}",
+                      "b": "SI",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 450
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": true,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us2.make.com"
+  }
+}

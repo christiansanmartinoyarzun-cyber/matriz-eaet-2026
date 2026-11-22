@@ -1,0 +1,53 @@
+id: M5
+nombre: Inspección de equipaje de bodega
+eval_manual: 5
+estado: vigente
+pauta_origen: "Pauta «Módulo IV» · 15 descriptores · 30 pts · escala L/ML/NL"
+contexto: "BHS: nivel 2, CBRA (nivel 3), nivel 4, oversize y patio de maletas"
+competencias:
+  - id: C1
+    nombre: Inspección en nivel 2
+    resultado: "Aplicar la inspección de equipaje de bodega e interpretar imágenes."
+    indicadores:
+      - {id: M5.1.1, tipo: procedimiento, critico: true, origen: [P4-1], texto: "Aplica el procedimiento de inspección de equipaje de bodega en nivel 2 y decide correctamente aceptar o rechazar cada equipaje.", observa: "Cada decisión (aceptar/rechazar) coincide con lo esperado."}
+      - {id: M5.1.2, tipo: analisis_imagen, critico: true, origen: [P4-2], texto: "Interpreta las imágenes e identifica artículos prohibidos, restringidos, peligrosos y/o MEP en los equipajes (nivel 2).", observa: "Nombra los elementos en pantalla; sin falsos negativos."}
+      - {id: M5.1.3, tipo: procedimiento, origen: [P4-3], texto: "Utiliza las funciones del software de inspección de equipaje de bodega (nivel 2) con conocimiento y aplicación correcta.", observa: "Usa las herramientas de imagen sin buscar a tientas."}
+    comentarios:
+      mejorar: ["Revisar la imagen completa antes de decidir.", "Usar las herramientas de realce ante la duda.", "Rechazar ante la duda razonable."]
+      destacar: ["Identificó un elemento difícil en la imagen.", "Uso fluido del software de inspección."]
+  - id: C2
+    nombre: CBRA (nivel 3) y nivel 4
+    resultado: "Aplicar los procedimientos de los niveles 3 y 4 de inspección."
+    indicadores:
+      - {id: M5.2.1, tipo: procedimiento, origen: [P4-6], texto: "Utiliza correctamente las funciones de la pantalla táctil del equipo CBRA durante una inspección.", observa: "Opera la pantalla táctil sin errores de navegación."}
+      - {id: M5.2.2, tipo: conocimiento, origen: [P4-7], texto: "Identifica los distintos tipos de equipaje que llegan al nivel 3 CBRA.", observa: "Reconoce cada categoría y su motivo de derivación."}
+      - {id: M5.2.3, tipo: procedimiento, origen: [P4-8], texto: "Explica los procedimientos según el tipo de equipaje que ingresa a CBRA y ejecuta uno de ellos elegido al azar.", observa: "El instructor sortea el tipo; explica y ejecuta."}
+      - {id: M5.2.4, tipo: procedimiento, critico: true, origen: [P4-9], texto: "Aplica el muestreo ETD de forma correcta al equipaje para descartar amenazas explosivas.", observa: "Toma la muestra en los puntos correctos y sigue el protocolo del equipo."}
+      - {id: M5.2.5, tipo: procedimiento, critico: true, origen: [P4-10], texto: "Aplica el procedimiento de retiro de MEP en nivel 4 y completa los documentos requeridos.", observa: "Retiro seguro + documentos completos."}
+    comentarios:
+      mejorar: ["Repasar la secuencia del muestreo ETD.", "Practicar la navegación de la pantalla CBRA.", "Completar la documentación durante el retiro de MEP."]
+      destacar: ["Muestreo ETD correcto a la primera.", "Ejecutó el retiro de MEP con seguridad y orden."]
+  - id: C3
+    nombre: Procedimientos complementarios y protección del equipaje
+    resultado: "Aplicar procedimientos especiales y fiscalizar la protección del equipaje de bodega."
+    indicadores:
+      - {id: M5.3.1, tipo: procedimiento, situacional: true, origen: [P4-5], texto: "Aplica correctamente el procedimiento ante un equipaje facturado sin etiqueta en el patio de maletas.", observa: "Si no ocurre, simular el caso."}
+      - {id: M5.3.2, tipo: procedimiento, origen: [P4-11], texto: "Inspecciona equipaje en el puesto oversize aplicando y explicando todos los pasos.", observa: "Explica mientras ejecuta; sin pasos omitidos."}
+      - {id: M5.3.3, tipo: procedimiento, critico: true, origen: [P4-4], texto: "Fiscaliza el cumplimiento de las medidas de protección del equipaje de bodega.", observa: "Detecta accesos o manipulaciones no autorizadas y actúa."}
+    comentarios:
+      mejorar: ["Explicar cada paso al ejecutarlo en oversize.", "Reforzar la vigilancia sobre acceso al equipaje."]
+      destacar: ["Detectó una interferencia no autorizada y reaccionó bien."]
+  - id: C4
+    nombre: Documentación y resolución de problemas
+    resultado: "Gestionar documentos del BHS y resolver dificultades operativas."
+    indicadores:
+      - {id: M5.4.1, tipo: conocimiento, origen: [P4-12], texto: "Identifica los documentos estándar utilizados en los puestos del BHS.", observa: "Nombra y diferencia cada documento."}
+      - {id: M5.4.2, tipo: registro, origen: [P4-13], texto: "Llena correctamente la documentación de cada procedimiento.", observa: "Completo y sin errores en todos los procedimientos del turno."}
+      - {id: M5.4.3, tipo: decision, origen: [P4-14], texto: "Resuelve las dificultades que se presentan durante los procedimientos eligiendo la acción correcta.", observa: "Ante un imprevisto, decide y actúa sin depender del instructor."}
+    comentarios:
+      mejorar: ["Revisar los documentos antes de cerrar cada procedimiento.", "Consultar el procedimiento ante un imprevisto, no improvisar."]
+      destacar: ["Resolvió un imprevisto con criterio y autonomía."]
+migrados_a_conductual:
+  - {origen: P4-15, texto: "Demuestra proactividad en la ejecución de sus funciones.", destino: "D2 / D5"}
+notas_diseno:
+  - "P4-15 es actitudinal: se evalúa en la pauta conductual para no contarla dos veces."

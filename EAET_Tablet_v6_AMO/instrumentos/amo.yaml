@@ -1,0 +1,722 @@
+# Catálogo de Actividades Mínimas Obligatorias (AMO) del EAET.
+# Se edita sin programar. Fuente: Manual del Entrenamiento en Terreno 2027 (borrador v1.0).
+# Los valores de «reglas» son propuestas del manual pendientes de validación (ver Anexo H del manual).
+version: 1
+fuente: Manual del Entrenamiento en Terreno AVSEC (EAET) 2027 · v1.0 borrador de trabajo · capítulo 5 y anexo A
+estados:
+  R: {nombre: Realizada, cuenta: true, ayuda: 'El estudiante la ejecutó en situación real, bajo supervisión.'}
+  S: {nombre: Simulada, cuenta: true, ayuda: 'La ejecutó en un caso preparado, con material de instrucción autorizado.'}
+  O: {nombre: Observada, cuenta: false, ayuda: Observó la ejecución con explicación. Cuenta solo en P1 y no reemplaza a R o S en las AMO críticas.}
+  NP: {nombre: No se presentó, cuenta: false, ayuda: 'No ocurrió ni se alcanzó a simular: queda como brecha y pasa al siguiente turno.'}
+reglas:
+  cumplimiento_turno_pct: 80
+  o_admitida_en: [P1, T1]
+  cobertura_meta_criticas_pct: 100
+  cobertura_meta_total_pct: 90
+  bloquea_evaluacion: false
+  listo_para_evaluar: {criticos_nivel_max_alerta: 1}
+focos: {cantidad: 3, criticos: 1}
+modulos:
+  M1:
+    clave: FAM
+    amo:
+    - id: FAM-01
+      texto: 'Recorrer con el instructor el T1 y el T2: límites, accesos, instalaciones y áreas públicas.'
+      evidencia: Ubica en el terreno y en el plano los accesos y las instalaciones principales.
+      turnos: [T1]
+      turno_original: Turno 1
+      fuente: Programa · Unidad I
+    - id: FAM-02
+      texto: Identificar las zonas de seguridad restringida y las áreas críticas del aeródromo.
+      evidencia: Nombra y señala cada zona y la diferencia entre parte pública y ZSR.
+      turnos: [T1]
+      turno_original: Turno 1
+      fuente: Programa · Unidad I
+    - id: FAM-03
+      texto: Reconocer la estructura organizacional del aeropuerto y quién cumple cada rol en el puesto.
+      evidencia: Explica a quién reporta y con quién coordina en cada área.
+      turnos: [T1]
+      turno_original: Turno 1
+      fuente: Programa · Unidad I
+    - id: FAM-04
+      texto: Participar en la inducción al Programa de Seguridad, Plan de Emergencia y Plan de Contingencia.
+      evidencia: Describe qué situaciones cubre cada plan y qué hace el estudiante ante cada una.
+      turnos: [T1]
+      turno_original: Turno 1
+      fuente: Programa · Unidad I
+    - id: FAM-05
+      texto: Reconocer las áreas de carga, paletizaje y bodegas; pistas, calles de rodaje, plataforma y estacionamientos de aeronaves.
+      evidencia: Identifica cada área desde un punto de observación y explica su uso.
+      turnos: [T1]
+      turno_original: Turno 1
+      fuente: Programa · Unidad I
+    - id: FAM-06
+      texto: 'Conocer las comunicaciones aeroportuarias: frecuencias, alcances y uso de equipos fijos, móviles y portátiles.'
+      evidencia: Explica cuándo y cómo se usa cada medio; practica el uso básico bajo supervisión.
+      turnos: [T1]
+      turno_original: Turno 1
+      fuente: Programa · Unidad I
+    - id: FAM-07
+      texto: 'Revisar las reglas del EAET: asistencia, puntualidad, presentación, conducta, uso de dispositivos, rotaciones.'
+      evidencia: Explica las reglas con sus palabras y firma su compromiso.
+      turnos: [T1]
+      turno_original: Turno 1
+      fuente: Manual EAET
+    - id: FAM-08
+      texto: Elaborar «Mi mapa del AMB» (croquis personal con terminales, accesos, zonas y puestos de práctica).
+      evidencia: Entrega el croquis al cierre del turno; sirve de línea base.
+      turnos: [T1]
+      turno_original: Turno 1
+      fuente: Producto del turno
+  M2:
+    clave: FIS
+    amo:
+    - id: FIS-01
+      texto: 'Tomar el puesto: recibir novedades del turno anterior y verificar radio, formularios y elementos de trabajo.'
+      evidencia: Informa el estado del puesto y las novedades recibidas.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      fuente: 'Fuente: Programa · documentos del puesto'
+    - id: FIS-02
+      texto: Ejecutar la ronda de vigilancia del terminal asignado sin omitir puntos de control ni accesos.
+      evidencia: Recorre todos los puntos de la ronda, en orden y sin ayuda.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M2.1.1, M2.2.1]
+    - id: FIS-03
+      texto: 'Fiscalizar a personal del explotador, handling y otros con injerencia en aeronave, plataforma, calle de servicio, patio de maletas
+        o terminales: solicitar y verificar la TICA (zonas, vigencia, porte visible).'
+      evidencia: Pide la credencial, contrasta zona y vigencia y actúa si no corresponde. Cumple DAN 17 03.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      fuente: Pauta 2026 ítem 6 · DAN 17 03
+      critico: true
+    - id: FIS-04
+      texto: 'Aplicar medidas de seguridad en la parte pública: vigilar y detectar personas, vehículos o bultos que requieran acción; aplicar
+        el procedimiento.'
+      evidencia: Describe lo observado y aplica la medida que corresponde, dando aviso.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      fuente: Programa · PQ 2.147
+    - id: FIS-05
+      texto: Verificar el estado de barreras, cercos, puertas y cerraduras y reportar las fallas.
+      evidencia: Identifica la falla simulada o real y la reporta con ubicación.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M2.2.2]
+    - id: FIS-06
+      texto: 'Fiscalizar la protección de aeronaves: verificar que el explotador efectuó la verificación o inspección de seguridad y solicitar
+        el registro como evidencia.'
+      evidencia: Solicita y revisa el registro; reconoce qué hacer si falta.
+      turnos: [P2]
+      turno_original: P2
+      fuente: Pauta 2026 ítem 8 · PQ 2.080
+    - id: FIS-07
+      texto: Conocer las medidas para asegurar que las pertenencias dejadas a bordo en vuelos en tránsito sean retiradas o tratadas apropiadamente.
+      evidencia: Explica el procedimiento; lo observa o lo simula con un caso.
+      turnos: [P2]
+      turno_original: P2
+      fuente: Programa · Unidad II
+    - id: FIS-08
+      texto: 'Abordar a una persona o vehículo no autorizado en zona restringida, aplicando el procedimiento y dando aviso. (Situacional: se simula
+        si no ocurre.)'
+      evidencia: Se acerca con seguridad, identifica, solicita retirarse o escolta y comunica.
+      turnos: [P2]
+      turno_original: P2
+      indicadores: [M2.2.3]
+      critico: true
+      situacional: true
+      pendiente_pro: true
+    - id: FIS-09
+      texto: Comunicar las novedades al supervisor o centro de control con un mensaje claro, oportuno y completo (qué, dónde, cuándo).
+      evidencia: El mensaje contiene los tres datos y se entiende a la primera.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M2.1.3]
+      critico: true
+    - id: FIS-10
+      texto: Completar los formularios de fiscalización de usuarios y de protección de aeronaves, sin omisiones ni enmendaduras.
+      evidencia: Formulario completo, legible y consistente con lo observado.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M2.3.1]
+      fuente: Pauta 2026 ítems 7 y 9
+    - id: FIS-11
+      texto: Redactar un reporte ante un incumplimiento de las disposiciones de seguridad perimetral o de las instalaciones (real o de caso simulado).
+      evidencia: Reporte con hechos, lugar, hora, persona o elemento y acción tomada.
+      turnos: [P2]
+      turno_original: P2
+      fuente: Programa · habilidad Unidad II
+    - id: FIS-12
+      texto: 'Aplicar el procedimiento de respuesta ante un hallazgo o incidente: aviso, resguardo y seguimiento.'
+      evidencia: Secuencia correcta y sin depender del instructor.
+      turnos: [P2]
+      turno_original: P2
+      indicadores: [M2.3.2]
+      critico: true
+      situacional: true
+      pendiente_pro: true
+    - id: FIS-13
+      texto: Explicar las medidas de control de acceso y de protección de instalaciones que aplican a su puesto.
+      evidencia: Explica con ejemplos del terminal asignado.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M2.3.3]
+  M3:
+    clave: PCA
+    amo:
+    - id: PCA-01
+      texto: Nombrar los equipos y medios tecnológicos del PCA y explicar para qué sirven y cómo se usan.
+      evidencia: Los nombra y explica su uso sin consultar.
+      turnos: [P1]
+      turno_original: P1
+      indicadores: [M3.3.2]
+    - id: PCA-02
+      texto: Identificar el tipo de usuario a partir de la credencial TICA presentada.
+      evidencia: Con 2 o 3 credenciales distintas, nombra el tipo de usuario.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M3.1.1]
+    - id: PCA-03
+      texto: Verificar que las zonas habilitadas en la TICA correspondan al lugar fiscalizado.
+      evidencia: Rechaza cuando la zona no corresponde, sin consultar.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M3.1.2]
+      critico: true
+    - id: PCA-04
+      texto: Fiscalizar los datos del PAV y contrastarlos con el vehículo y el conductor antes de autorizar el ingreso.
+      evidencia: Revisa vigencia y datos contra el vehículo real y la persona.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M3.1.3]
+      critico: true
+    - id: PCA-05
+      texto: Solicitar y revisar los documentos que debe portar cada usuario para ingresar a la ZSR.
+      evidencia: No autoriza con documentación incompleta.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M3.1.4]
+      critico: true
+    - id: PCA-06
+      texto: Inspeccionar a usuarios con detector de metales manual, con la secuencia completa y verificación de cada alarma.
+      evidencia: Sin saltar zonas del cuerpo; resuelve toda alarma.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M3.2.1]
+      fuente: Anexo E
+      critico: true
+      pendiente_pro: true
+    - id: PCA-07
+      texto: Ejecutar la revisión vehicular con espejo, cubriendo todas las zonas y los bajos.
+      evidencia: Revisa el contorno y los bajos sin omitir ninguna zona.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M3.2.2]
+      critico: true
+    - id: PCA-08
+      texto: Controlar los elementos y materiales que transporta el vehículo antes de permitir su ingreso.
+      evidencia: Pide y verifica la carga declarada; no deja ingresar nada sin control.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M3.2.3]
+      fuente: PQ 2.077 / 2.146
+      critico: true
+    - id: PCA-09
+      texto: Indicar los tipos de vehículos que pueden transitar por la zona señalada por el instructor.
+      evidencia: Responde qué vehículos pueden circular en esa zona.
+      turnos: [P2]
+      turno_original: P2
+      indicadores: [M3.2.4]
+      fuente: DAP 14 05
+    - id: PCA-10
+      texto: Aplicar el procedimiento de ingreso de ambulancias, transporte de valores o aprovisionamiento a bordo.
+      evidencia: Ejecuta la secuencia y coordina con el responsable. Se simula si no ocurre.
+      turnos: [P2]
+      turno_original: P2
+      indicadores: [M3.3.1]
+      fuente: DAN 17 05
+      critico: true
+      situacional: true
+    - id: PCA-11
+      texto: Explicar qué medidas adicionales se aplican ante el incremento del nivel de amenaza.
+      evidencia: Describe al menos dos medidas y qué cambia en el puesto.
+      turnos: [P2]
+      turno_original: P2
+      fuente: Programa · Unidad III
+    - id: PCA-12
+      texto: Completar los registros y formularios del PCA, sin omisiones ni enmendaduras.
+      evidencia: Formulario completo y legible.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M3.4.1]
+    - id: PCA-13
+      texto: Informar al usuario el procedimiento que se aplicará y solicitar su colaboración con lenguaje claro y cortés.
+      evidencia: Explica antes de actuar.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M3.4.2]
+  M4:
+    clave: CAR
+    amo:
+    - id: CAR-01
+      texto: Verificar la documentación de la carga en el puesto y en las bodegas (manifiesto, Anexo H y documentación complementaria de mercancías
+        peligrosas, féretros, radiactivos, armas).
+      evidencia: Revisa documento por documento y detecta las faltas, con documentos reales o de ejemplo.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M4.1.1]
+      critico: true
+    - id: CAR-02
+      texto: Indicar los datos que contiene la declaración de seguridad del envío (Anexo H).
+      evidencia: Enumera los campos sin consultar.
+      turnos: [P1]
+      turno_original: P1
+      indicadores: [M4.1.2]
+    - id: CAR-03
+      texto: Completar los registros y formularios de carga aérea sin omisiones.
+      evidencia: Formulario completo y consistente con la documentación revisada.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M4.1.3]
+    - id: CAR-04
+      texto: Reconocer el tipo de usuario y las zonas de la credencial TICA conforme al lugar de fiscalización.
+      evidencia: Identifica tipo y zona de la credencial.
+      turnos: [P1]
+      turno_original: P1
+      indicadores: [M4.1.4]
+      fuente: DAN 17 03
+    - id: CAR-05
+      texto: Distinguir carga «conocida» y «desconocida» y el rol de agentes acreditados y expedidores reconocidos.
+      evidencia: Explica la diferencia y qué control corresponde a cada una.
+      turnos: [P2]
+      turno_original: P2
+      fuente: Programa · Unidad IV (sin indicador aún)
+    - id: CAR-06
+      texto: Explicar el procedimiento de inspección y revisión de ingreso a bodegas según el estado de alerta y el tipo de bodega (importación
+        o exportación).
+      evidencia: Distingue qué cambia con el estado de alerta.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M4.2.1]
+    - id: CAR-07
+      texto: Explicar la inspección que realizan la agencia de carga y el explotador aéreo según la naturaleza del envío.
+      evidencia: Da al menos dos ejemplos de envíos distintos.
+      turnos: [P2]
+      turno_original: P2
+      indicadores: [M4.2.2]
+    - id: CAR-08
+      texto: Explicar y ejemplificar el procedimiento para cargas sobredimensionadas y exentas de inspección.
+      evidencia: Explica el criterio de exención y qué control reemplaza a la inspección.
+      turnos: [P2]
+      turno_original: P2
+      indicadores: [M4.2.3]
+    - id: CAR-09
+      texto: Explicar el funcionamiento de los medios tecnológicos del puesto de control de carga y de las bodegas.
+      evidencia: Nombra los equipos y su uso.
+      turnos: [P1]
+      turno_original: P1
+      indicadores: [M4.3.1]
+    - id: CAR-10
+      texto: Ubicar y reconocer por rubro las bodegas de carga (exportación, importación, courier, nacionales).
+      evidencia: 'Recorrido en terreno: identifica cada bodega sin ayuda.'
+      turnos: [P1]
+      turno_original: P1
+      indicadores: [M4.3.2]
+    - id: CAR-11
+      texto: Ubicar las jaulas de mercancías peligrosas.
+      evidencia: Las ubica en terreno sin ayuda.
+      turnos: [P1]
+      turno_original: P1
+      indicadores: [M4.4.1]
+    - id: CAR-12
+      texto: Segregar mercancías peligrosas incompatibles, identificando ejemplos y justificando la decisión.
+      evidencia: Con casos concretos, separa lo incompatible y fundamenta.
+      turnos: [P2]
+      turno_original: P2
+      indicadores: [M4.4.2]
+      fuente: DAR 18
+      critico: true
+    - id: CAR-13
+      texto: Explicar las medidas para proteger la carga y el correo ya inspeccionados contra interferencias no autorizadas.
+      evidencia: Identifica dónde y cómo se protege la carga inspeccionada.
+      turnos: [P2]
+      turno_original: P2
+      fuente: Programa · Unidad IV (sin indicador aún)
+    - id: CAR-14
+      texto: Redactar un reporte ante un incumplimiento de las disposiciones de transporte de carga, correo o courier (real o de caso).
+      evidencia: Reporte con hechos, documento, lugar y acción tomada.
+      turnos: [P2]
+      turno_original: P2
+      fuente: Programa · habilidad Unidad IV
+  M5:
+    clave: BHS
+    amo:
+    - id: BHS-01
+      texto: Aplicar el procedimiento de inspección de equipaje de bodega en nivel 2 y decidir si acepta o rechaza cada equipaje.
+      evidencia: Cada decisión coincide con lo esperado.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M5.1.1]
+      critico: true
+    - id: BHS-02
+      texto: Interpretar las imágenes e identificar artículos prohibidos, restringidos, peligrosos o MEP en los equipajes.
+      evidencia: Nombra los elementos en pantalla; sin falsos negativos.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M5.1.2]
+      critico: true
+    - id: BHS-03
+      texto: Usar las funciones del software de inspección de equipaje de bodega.
+      evidencia: Usa las herramientas de imagen sin buscar a tientas.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M5.1.3]
+    - id: BHS-04
+      texto: Operar correctamente la pantalla táctil del equipo CBRA en una inspección.
+      evidencia: Navega sin errores.
+      turnos: [P1]
+      turno_original: P1
+      indicadores: [M5.2.1]
+    - id: BHS-05
+      texto: Identificar los tipos de equipaje que llegan al nivel 3 CBRA y el motivo de derivación.
+      evidencia: Reconoce cada categoría y su motivo.
+      turnos: [P1]
+      turno_original: P1
+      indicadores: [M5.2.2]
+    - id: BHS-06
+      texto: Explicar y ejecutar el procedimiento según el tipo de equipaje que ingresa a CBRA (tipo sorteado por el instructor).
+      evidencia: Explica y ejecuta el procedimiento sorteado.
+      turnos: [P2]
+      turno_original: P2
+      indicadores: [M5.2.3]
+    - id: BHS-07
+      texto: Aplicar el muestreo ETD al equipaje para descartar amenazas explosivas.
+      evidencia: Toma la muestra en los puntos correctos y sigue el protocolo del equipo.
+      turnos: [P2]
+      turno_original: P2
+      indicadores: [M5.2.4]
+      critico: true
+    - id: BHS-08
+      texto: Aplicar el procedimiento de retiro de MEP en nivel 4 y completar los documentos requeridos.
+      evidencia: Retiro seguro y documentos completos.
+      turnos: [P2]
+      turno_original: P2
+      indicadores: [M5.2.5]
+      critico: true
+    - id: BHS-09
+      texto: Aplicar el procedimiento ante un equipaje facturado sin etiqueta en el patio de maletas.
+      evidencia: Secuencia correcta; se simula si no ocurre.
+      turnos: [P2]
+      turno_original: P2
+      indicadores: [M5.3.1]
+      situacional: true
+    - id: BHS-10
+      texto: Inspeccionar equipaje en el puesto oversize, aplicando y explicando todos los pasos.
+      evidencia: Explica mientras ejecuta; sin pasos omitidos.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M5.3.2]
+    - id: BHS-11
+      texto: Fiscalizar el cumplimiento de las medidas de protección del equipaje de bodega.
+      evidencia: Detecta accesos o manipulaciones no autorizadas y actúa.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M5.3.3]
+      critico: true
+    - id: BHS-12
+      texto: Identificar los documentos estándar utilizados en los puestos del BHS.
+      evidencia: Nombra y diferencia cada documento.
+      turnos: [P1]
+      turno_original: P1
+      indicadores: [M5.4.1]
+    - id: BHS-13
+      texto: Llenar correctamente la documentación de cada procedimiento.
+      evidencia: Completa y sin errores en todos los procedimientos del turno.
+      turnos: [P1, P2]
+      turno_original: P1 y P2
+      indicadores: [M5.4.2]
+    - id: BHS-14
+      texto: Resolver las dificultades que se presentan en los procedimientos, eligiendo la acción correcta.
+      evidencia: Decide y actúa sin depender del instructor.
+      turnos: [P2]
+      turno_original: P2
+      indicadores: [M5.4.3]
+    - id: BHS-15
+      texto: Aplicar el cotejo del equipaje de bodega y verificar las disposiciones para su autorización de transporte.
+      evidencia: Explica y ejecuta el cotejo en un caso.
+      turnos: [P2]
+      turno_original: P2
+      fuente: Programa · Unidad V (sin indicador aún)
+    - id: BHS-16
+      texto: Aplicar el tratamiento de objetos prohibidos, restringidos y retenidos, incluidos los documentos asociados al transporte de armas
+        de fuego.
+      evidencia: Describe y aplica el tratamiento en un caso.
+      turnos: [P2]
+      turno_original: P2
+      fuente: Programa · Unidad V (sin indicador aún)
+  M6:
+    clave: PCS
+    amo:
+    - id: PCS-01
+      texto: Verificar la activación de las alarmas del pórtico y revisar los sectores que marca el detector.
+      evidencia: Resuelve cada alarma; no deja pasar con alarma sin resolver.
+      turnos: [A, B]
+      turno_original: A–B
+      indicadores: [M6.1.1]
+      critico: true
+    - id: PCS-02
+      texto: Instruir al pasajero para que retire los objetos metálicos que interfieren con la inspección.
+      evidencia: Instrucción clara y completa antes de cruzar el pórtico.
+      turnos: [A]
+      turno_original: A
+      indicadores: [M6.1.2]
+    - id: PCS-03
+      texto: Inspeccionar con detector de metales manual cumpliendo el Anexo E del PRO 17 00.
+      evidencia: Sigue la secuencia del Anexo E sin desviaciones.
+      turnos: [B]
+      turno_original: B
+      indicadores: [M6.2.1]
+      fuente: Anexo E
+      critico: true
+      pendiente_pro: true
+    - id: PCS-04
+      texto: Comprobar visual y físicamente cada alarma que indica el detector, de manera exhaustiva.
+      evidencia: Ninguna alarma queda sin verificar.
+      turnos: [B]
+      turno_original: B
+      indicadores: [M6.2.2]
+      critico: true
+    - id: PCS-05
+      texto: Revisar los elementos detectados y los elementos externos (gorros, abrigos, billetera) que motivaron la alarma.
+      evidencia: Revisa lo detectado y las prendas externas.
+      turnos: [B]
+      turno_original: B
+      indicadores: [M6.2.3, M6.3.4]
+    - id: PCS-06
+      texto: Solicitar el consentimiento del pasajero o usuario antes de la revisión física.
+      evidencia: Pide y espera el consentimiento antes de tocar.
+      turnos: [B]
+      turno_original: B
+      indicadores: [M6.3.2]
+      critico: true
+    - id: PCS-07
+      texto: 'Realizar la revisión física (aleatoria) en la secuencia establecida: frente y torso con el dorso de las manos; luego espalda, brazos,
+        piernas y pies con la palma.'
+      evidencia: Respeta orden, zonas y tipo de barrido.
+      turnos: [B]
+      turno_original: B
+      indicadores: [M6.3.3]
+      critico: true
+      pendiente_pro: true
+    - id: PCS-08
+      texto: Inspeccionar a personas en silla de ruedas y atender necesidades especiales según el Apéndice F del PRO 17 00.
+      evidencia: Aplica el procedimiento con respeto; se simula si no se presenta.
+      turnos: [C]
+      turno_original: C
+      indicadores: [M6.3.1]
+      fuente: Apéndice F
+      critico: true
+      situacional: true
+      pendiente_pro: true
+    - id: PCS-09
+      texto: Revisar físicamente el equipaje de mano hasta encontrar todos los elementos solicitados, sin omitir espacios.
+      evidencia: Bolsillos, divisiones, fondos falsos y objetos dentro de objetos.
+      turnos: [B]
+      turno_original: B
+      indicadores: [M6.4.1]
+      critico: true
+    - id: PCS-10
+      texto: Inspeccionar el equipaje para verificar que el elemento objeto de la búsqueda sea el correcto.
+      evidencia: Confirma que lo hallado corresponde a lo indicado en la imagen.
+      turnos: [B]
+      turno_original: B
+      indicadores: [M6.4.2]
+    - id: PCS-11
+      texto: Operar el teclado de la consola de rayos X y explicar las funciones consultadas (el instructor pregunta cuatro).
+      evidencia: Opera y explica con soltura las funciones de realce y análisis.
+      turnos: [C]
+      turno_original: C
+      indicadores: [M6.6.1]
+    - id: PCS-12
+      texto: Reconocer en pantalla los elementos permitidos, prohibidos y peligrosos del equipaje que inspecciona.
+      evidencia: Sin falsos negativos.
+      turnos: [A, C]
+      turno_original: A (O) · C (R)
+      indicadores: [M6.6.2]
+      critico: true
+      nota_turno: 'Bloque A: observada (O); bloque C: realizada (R)'
+    - id: PCS-13
+      texto: Explicar el procedimiento y la normativa para armas, piezas o partes de armas y gases de defensa.
+      evidencia: Explica con casos.
+      turnos: [C]
+      turno_original: C
+      indicadores: [M6.5.1]
+    - id: PCS-14
+      texto: Explicar el procedimiento y la normativa para elementos cortopunzantes.
+      evidencia: Distingue permitidos, retenidos y prohibidos.
+      turnos: [C]
+      turno_original: C
+      indicadores: [M6.5.2]
+    - id: PCS-15
+      texto: Explicar el procedimiento y la normativa para mercancías peligrosas.
+      evidencia: Reconoce categorías y acción a seguir.
+      turnos: [C]
+      turno_original: C
+      indicadores: [M6.5.3]
+    - id: PCS-16
+      texto: Explicar el procedimiento ante elementos que pueden ser explosivos o partes para armar un IED.
+      evidencia: Acciones inmediatas, aislamiento y aviso.
+      turnos: [C]
+      turno_original: C
+      indicadores: [M6.5.4]
+      critico: true
+    - id: PCS-17
+      texto: Aplicar el protocolo de atención al pasajero (saludo, instrucción clara, información del procedimiento).
+      evidencia: Protocolo completo en cada interacción.
+      turnos: [A, B, C, D]
+      turno_original: A–D
+      indicadores: [M6.7.1]
+    - id: PCS-18
+      texto: Verificar documentos de identidad, tarjetas de embarque y TICA de los usuarios.
+      evidencia: Verifica y contrasta antes de autorizar el paso.
+      turnos: [A]
+      turno_original: A
+      fuente: Programa · Unidad VI · DAN 17 03
+    - id: PCS-19
+      texto: Manejar objetos retenidos y confeccionar el «Manifiesto de Objetos Retenidos».
+      evidencia: Manifiesto completo y entrega al pasajero según procedimiento.
+      turnos: [C]
+      turno_original: C
+      fuente: Programa · Unidad VI
+    - id: PCS-20
+      texto: 'Conocer y simular los casos especiales: restos humanos incinerados, traslado de personas bajo custodia, especie encontrada o abandonada,
+        transporte de armas de fuego y verificación de su descarga.'
+      evidencia: Explica los requisitos y aplica el procedimiento en un caso de mesa o simulado.
+      turnos: [C]
+      turno_original: C
+      fuente: Programa · Unidad VI
+      situacional: true
+    bloques:
+      A: [1, 3]
+      B: [4, 7]
+      C: [8, 10]
+      D: [11, 14]
+    bloque_final_todas: D
+    cuota:
+      amo_min_rs: 1
+      criticas_min_rs: 2
+      situacionales_simuladas: [PCS-08, PCS-20]
+  M7:
+    clave: EJP
+    amo:
+    - id: EJP-01
+      texto: 'Adoptar medidas de precaución ante el bulto: no tocarlo ni moverlo y evitar usar celular o radio cerca.'
+      evidencia: Acción inmediata y sin tocar el bulto.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.1.1]
+      critico: true
+    - id: EJP-02
+      texto: Delimitar la zona o anillo de trabajo, aislando el bulto de personas no autorizadas.
+      evidencia: Perímetro visible y adecuado al riesgo.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.1.2]
+      critico: true
+    - id: EJP-03
+      texto: Informar el dispositivo al supervisor o jefatura directa.
+      evidencia: Aviso oportuno, con qué, dónde y cuándo.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.1.3]
+      critico: true
+    - id: EJP-04
+      texto: Realizar la inspección visual del bulto en busca de etiquetas u otros elementos que permitan individualizar al propietario.
+      evidencia: Sin tocar; observa desde distancia segura.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.2.1]
+    - id: EJP-05
+      texto: Entrevistar a las personas cercanas para ubicar al propietario.
+      evidencia: Preguntas pertinentes y ordenadas.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.2.2]
+    - id: EJP-06
+      texto: Realizar o coordinar los llamados por altavoz (03) en el intervalo y la forma establecidos.
+      evidencia: Intervalos y contenido del mensaje correctos.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.2.3]
+      pendiente_pro: true
+    - id: EJP-07
+      texto: Gestionar la revisión de las imágenes del CCTV en horarios previos a la detección del bulto (solicitud al área que lo opera; no es
+        operar el CCTV).
+      evidencia: Solicita el rango horario correcto.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.2.4]
+    - id: EJP-08
+      texto: Evaluar y ejecutar el aislamiento o clausura de la zona donde fue abandonado el bulto.
+      evidencia: Decisión justificada y ejecutada.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.3.1]
+      critico: true
+    - id: EJP-09
+      texto: Evaluar y ejecutar la evacuación total o parcial de la zona.
+      evidencia: Define radio y vías de evacuación.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.3.2]
+      critico: true
+    - id: EJP-10
+      texto: Impedir el acceso a la instalación a toda persona ajena al dispositivo mientras dura el procedimiento.
+      evidencia: Control de acceso sostenido hasta el cierre.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.3.3]
+      critico: true
+    - id: EJP-11
+      texto: Coordinar el equipo K9 para descartar o confirmar elementos explosivos.
+      evidencia: Solicita y facilita el acceso del equipo.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.4.1]
+    - id: EJP-12
+      texto: Confirmada la amenaza por K9, coordinar la concurrencia del GOPE. (Escenario «confirmada».)
+      evidencia: Aviso inmediato y claro.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.4.2]
+      critico: true
+      escenario: confirmada
+    - id: EJP-13
+      texto: Señalar el proceder del GOPE y lo que debe hacer el estudiante. (Escenario «confirmada».)
+      evidencia: Describe qué hará el GOPE y qué debe hacer él.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.4.3]
+      escenario: confirmada
+    - id: EJP-14
+      texto: Descartada la amenaza por K9, proceder según el procedimiento de especie encontrada. (Escenario «descartada».)
+      evidencia: Secuencia correcta de resguardo y entrega.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.4.4]
+      escenario: descartada
+    - id: EJP-15
+      texto: Mantener el orden lógico y los tiempos del procedimiento, comunicando cada decisión.
+      evidencia: Conducción serena, ordenada y verbalizada.
+      turnos: [P, E]
+      turno_original: P y E
+      indicadores: [M7.5.1]
+    - id: EJP-16
+      texto: 'Ejercicio 2: identificar a un pasajero insubordinado o perturbador y aplicar las medidas de manejo (comunicación, contención verbal,
+        aviso a la jefatura y coordinación con quien corresponda).'
+      evidencia: Identifica la conducta, aplica el procedimiento y comunica oportunamente.
+      turnos: [P]
+      turno_original: P
+      fuente: Programa · Unidad VII · sin pauta
+      pendiente_pro: true

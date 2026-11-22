@@ -1,0 +1,111 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# ESCALAS Y REGLAS DE CÁLCULO · evaluaciones técnicas (módulos M2–M7)
+# Todo lo que sigue es configurable sin tocar el código.
+# ─────────────────────────────────────────────────────────────────────────────
+version: 1
+
+# Escala única de 4 niveles de autonomía para TODOS los módulos técnicos.
+# Reemplaza las 3 escalas distintas de las pautas actuales (L/ML/NL · D/C/B/DF/I).
+niveles:
+  - {valor: 3, clave: LOGRADO,       etiqueta: "Logrado",           corto: "3", color: "#1f9d55"}
+  - {valor: 2, clave: CON_APOYO,     etiqueta: "Logrado con apoyo", corto: "2", color: "#3b82f6"}
+  - {valor: 1, clave: EN_DESARROLLO, etiqueta: "En desarrollo",     corto: "1", color: "#e0a100"}
+  - {valor: 0, clave: NO_LOGRADO,    etiqueta: "No logrado",        corto: "0", color: "#d64545"}
+
+# Equivalencia con las escalas históricas (solo para comparar notas de años anteriores)
+equivalencia_historica:
+  "D (4)": 3
+  "C (3)": 2
+  "B (2)": 1
+  "DF (1) / I (0)": 0
+  "L (2)": 3
+  "ML (1)": 1
+  "NL (0)": 0
+
+# Anclas observables por tipo de indicador (lo que el instructor mira para decidir el nivel).
+anclas:
+  procedimiento:
+    3: "Ejecuta todos los pasos, en el orden correcto, sin ayuda ni omisiones."
+    2: "Ejecuta el procedimiento completo, pero necesitó una ayuda puntual o corrigió solo una omisión menor."
+    1: "Omite o altera dos o más pasos, o requiere guía constante del instructor."
+    0: "No ejecuta el procedimiento o lo hace de forma que compromete la seguridad."
+  conocimiento:
+    3: "Explica con precisión y fundamenta con ejemplos operativos."
+    2: "Explica lo esencial con imprecisiones menores que no cambian la conducta correcta."
+    1: "Solo enuncia; presenta errores conceptuales que afectarían su actuar."
+    0: "No responde o su respuesta es incorrecta."
+  analisis_imagen:
+    3: "Identifica todos los elementos relevantes y decide correctamente sin apoyo."
+    2: "Identifica los elementos principales y decide bien, con una duda resuelta con apoyo mínimo."
+    1: "Omite algún elemento relevante o decide con ayuda del instructor."
+    0: "No detecta el elemento o toma una decisión incorrecta (aceptar lo que debía rechazar)."
+  registro:
+    3: "Registro completo, legible y sin errores."
+    2: "Errores menores que no alteran la validez del registro."
+    1: "Omisiones o errores que obligan a corregir el documento."
+    0: "No completa el registro o consigna datos erróneos relevantes."
+  comunicacion:
+    3: "Mensaje claro, oportuno y completo; lenguaje adecuado al interlocutor."
+    2: "Mensaje comprensible con alguna omisión o imprecisión menor."
+    1: "Mensaje confuso o incompleto; requiere repreguntas o apoyo."
+    0: "No comunica o la información entregada es errónea."
+  decision:
+    3: "Evalúa la situación, elige la acción correcta y la ejecuta sin apoyo."
+    2: "Elige la acción correcta con una orientación mínima."
+    1: "Duda o elige una acción parcialmente correcta; depende del instructor."
+    0: "No actúa o su decisión es incorrecta."
+
+# Cálculo de nota (escala chilena 1,0–7,0 con exigencia).
+# ⚠ SUPUESTO: las pautas actuales no declaran la exigencia. Se usa 60 %; confirmar con la Unidad Académica.
+nota:
+  minima: 1.0
+  maxima: 7.0
+  aprobacion: 4.0
+  exigencia: 0.60
+  decimales: 1
+
+# Indicadores críticos (seguridad operacional)
+critico:
+  peso: 2              # un indicador crítico vale el doble
+  nivel_reprobatorio: 0  # si un indicador crítico queda en 0 → la nota no puede superar el tope
+  tope_nota: 3.9
+  nivel_alerta: 1      # crítico en 1 → no topa la nota, pero queda como alerta en la hoja de vida
+
+# Ponderación de la nota final del EAET (Manual EAET 2026)
+pesos_nota_final:
+  M2: 10
+  M3: 10
+  M4: 10
+  M5: 10
+  M6: 15
+  M7: 10
+  CONDUCTUAL: 15
+  INFORME: 20          # lo evalúa el docente del informe; se ingresa a mano en Admin
+
+# Módulos con turnos de práctica (formativos) y evaluación (sumativa); nombres para la interfaz
+modulos:
+  M1: {nombre: "Familiarización con unidad aeroportuaria", corto: "Familiarización", formativo: true}
+  M2: {nombre: "Fiscalización · control y monitoreo de seguridad de las instalaciones", corto: "Fiscalización"}
+  M3: {nombre: "Inspección de personas y vehículos (PCA)", corto: "PCA"}
+  M4: {nombre: "Inspección de la carga", corto: "Carga"}
+  M5: {nombre: "Inspección de equipaje de bodega (BHS)", corto: "BHS"}
+  M6: {nombre: "Inspección de pasajeros y equipaje de mano (PCS)", corto: "PCS"}
+  M7: {nombre: "Ejercicios prácticos", corto: "Ejercicios prácticos"}
+
+# Política ante recalificación: se usa la nota del último intento ("ultima") o la mejor ("mejor").
+reintento: ultima
+
+# Semáforo de la hoja de vida (reglas editables)
+semaforo:
+  rojo:
+    incidente_gravedad_desde: grave
+    evaluacion_reprobada: true
+    atrasos_desde: 5
+    ausencias_injustificadas_desde: 2
+  amarillo:
+    atrasos_desde: 2
+    ausencias_injustificadas_desde: 1
+    incidentes_leves_desde: 1
+    critico_en_alerta: true
+    conducta_anexo_b_hasta: 1       # alguna conducta con equivalencia ≤ 1
+    practica_pct_bajo: 0.50         # promedio de práctica menor a 50 %

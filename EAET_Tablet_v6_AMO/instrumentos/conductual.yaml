@@ -1,0 +1,237 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# PAUTA CONDUCTUAL (Evaluación N°8 · 15 %) · propuesta de rediseño
+# Escala por turno de 3 niveles (Logrado / En desarrollo / No logrado) que el sistema
+# acumula y convierte a la escala oficial del Anexo B (Siempre·Frecuente·Ocasional·Nunca = 3·2·1·0).
+# ─────────────────────────────────────────────────────────────────────────────
+version: 1
+
+niveles:
+  - {valor: 2, clave: L,  etiqueta: "Logrado",       color: "#1f9d55"}
+  - {valor: 1, clave: ED, etiqueta: "En desarrollo", color: "#e0a100"}
+  - {valor: 0, clave: NL, etiqueta: "No logrado",    color: "#d64545"}
+
+# Registro por excepción: lo que el instructor no marca se considera «Logrado (sin observaciones)»,
+# pero queda etiquetado como implícito y el instructor lo confirma con un toque al cerrar el turno.
+registro_por_excepcion: true
+# Peso de una observación implícita frente a una explícita (0–1). 0.5 evita que el «sin novedad» diluya los hallazgos.
+peso_implicito: 0.5
+
+# Conversión de lo acumulado a la escala del Anexo B.
+# s = suma ponderada de puntos / (2 × suma de pesos). Se evalúa de arriba hacia abajo.
+equivalencia_anexo_b:
+  - {puntaje: 3, criterio: "Siempre",        s_min: 0.95, max_nl: 0}
+  - {puntaje: 2, criterio: "Frecuente",      s_min: 0.80, max_nl: 1}
+  - {puntaje: 1, criterio: "Ocasionalmente", s_min: 0.60, max_nl: 999}
+  - {puntaje: 0, criterio: "Nunca",          s_min: 0.00, max_nl: 999}
+
+# Asistencia y puntualidad: bandas literales del Anexo B (se calculan solos desde el control de turnos).
+asistencia:
+  justificada_cuenta_como_asistencia: false   # lectura literal del Manual: 100 % obligatorio
+  bandas:
+    - {puntaje: 3, etiqueta: "100 %",       pct_min: 100}
+    - {puntaje: 2, etiqueta: "99 % a 80 %", pct_min: 80}
+    - {puntaje: 1, etiqueta: "79 % o menos", pct_min: 1}
+    - {puntaje: 0, etiqueta: "No se presenta", pct_min: 0}
+atrasos:
+  bandas:
+    - {puntaje: 3, etiqueta: "Sin atrasos",        max: 0}
+    - {puntaje: 2, etiqueta: "Entre 1 y 4 atrasos", max: 4}
+    - {puntaje: 1, etiqueta: "Entre 5 y 7 atrasos", max: 7}
+    - {puntaje: 0, etiqueta: "Más de 7 atrasos",   max: 9999}
+
+# Nota (la pauta conductual NO exige 4,0 para aprobar el EAET, según el Manual)
+nota:
+  exigencia: 0.60
+  decimales: 1
+
+dimensiones:
+  - id: D1
+    nombre: Presentación e imagen profesional
+    icono: "🪪"
+    conductas:
+      - id: B01
+        anexo_b: 1
+        texto: "Cuida su imagen personal sin esperar corrección del instructor."
+        detalle: "Higiene, ropa y calzado limpios, cabello tomado y ordenado, joyas y accesorios discretos, credencial visible."
+        anclas: {L: "Presentación completa y correcta, sin recordatorios.", ED: "Presentación correcta solo tras un recordatorio.", NL: "Presentación incompleta pese a recordatorios."}
+        comentarios:
+          L: ["Presentación impecable y constante."]
+          ED: ["Uniforme incompleto; corrige tras el aviso.", "Cabello o accesorios sin ajustar a la norma."]
+          NL: ["Se presenta sin uniforme o credencial reiteradamente."]
+      - id: B09
+        anexo_b: 9
+        texto: "Proyecta una imagen profesional coherente con la identidad AVSEC (postura, aptitud, conocimiento y accionar asertivo)."
+        detalle: ""
+        anclas: {L: "Postura, lenguaje y actuar profesionales en todo momento.", ED: "Imagen profesional con lapsos (postura o lenguaje informal).", NL: "Conducta que desmerece la imagen institucional."}
+        comentarios:
+          L: ["Proyecta seguridad y profesionalismo."]
+          ED: ["Postura o lenguaje informal frente a usuarios.", "Titubea en su rol ante el público."]
+          NL: ["Conducta inadecuada frente a usuarios o personal."]
+  - id: D2
+    nombre: Responsabilidad en el puesto
+    icono: "📍"
+    conductas:
+      - id: B03
+        anexo_b: 3
+        texto: "Se mantiene en el puesto asignado."
+        detalle: ""
+        anclas: {L: "Permanece en el puesto; avisa y pide autorización cuando debe ausentarse.", ED: "Se ausenta brevemente sin avisar, pero regresa por sí mismo.", NL: "Abandona el puesto o no regresa al ser requerido."}
+        comentarios:
+          L: ["Permanece en su puesto durante todo el turno."]
+          ED: ["Se ausentó del puesto sin avisar.", "Se distrae y deja el puesto sin cobertura."]
+          NL: ["Abandonó el puesto sin autorización."]
+      - id: B04
+        anexo_b: 4
+        texto: "Realiza correctamente las tareas asignadas por los instructores."
+        detalle: ""
+        anclas: {L: "Cumple las tareas completas y a tiempo.", ED: "Cumple con errores u omisiones o con apoyo.", NL: "No ejecuta las tareas o las ejecuta de forma insegura."}
+        comentarios:
+          L: ["Cumple todas las tareas con autonomía."]
+          ED: ["Requiere reiteración de las instrucciones.", "Deja tareas incompletas."]
+          NL: ["No ejecuta la tarea asignada."]
+      - id: B08
+        anexo_b: 8
+        texto: "Trabaja con buena disposición y entusiasmo en las actividades del EAET."
+        detalle: ""
+        anclas: {L: "Disposición activa; toma iniciativa.", ED: "Disposición pasiva; hace lo pedido sin iniciativa.", NL: "Desgano manifiesto o rechazo a participar."}
+        comentarios:
+          L: ["Muestra iniciativa y buena disposición."]
+          ED: ["Participa solo cuando se le pide.", "Muestra desgano en algunas actividades."]
+          NL: ["Rechaza participar en la actividad."]
+  - id: D3
+    nombre: Convivencia y trabajo en equipo
+    icono: "🤝"
+    conductas:
+      - id: B05
+        anexo_b: 5
+        texto: "Establece un clima positivo de relaciones interpersonales con los instructores."
+        detalle: ""
+        anclas: {L: "Relación respetuosa y colaborativa.", ED: "Relación correcta pero distante o con roces menores.", NL: "Relación conflictiva o irrespetuosa."}
+        comentarios:
+          L: ["Relación respetuosa y colaborativa con instructores."]
+          ED: ["Responde con desgano a las indicaciones.", "Roce menor con instructor, resuelto en el turno."]
+          NL: ["Falta de respeto hacia un instructor."]
+      - id: B06
+        anexo_b: 6
+        texto: "Establece un clima positivo de relaciones interpersonales con los compañeros."
+        detalle: ""
+        anclas: {L: "Trato respetuoso y colaborador con el grupo.", ED: "Aislamiento o roces menores con compañeros.", NL: "Conflicto, burla o exclusión hacia compañeros."}
+        comentarios:
+          L: ["Buen clima con sus compañeros."]
+          ED: ["Se aísla del grupo.", "Roce menor con un compañero."]
+          NL: ["Conflicto o trato inadecuado con un compañero."]
+      - id: B10
+        anexo_b: 10
+        texto: "Demuestra un comportamiento orientado al trabajo en equipo."
+        detalle: ""
+        anclas: {L: "Coordina, apoya y comparte la carga del puesto.", ED: "Colabora solo cuando se le solicita.", NL: "Trabaja de forma individualista o entorpece al equipo."}
+        comentarios:
+          L: ["Apoya activamente a su compañero de puesto."]
+          ED: ["Colabora solo si se le pide.", "Poca comunicación con su par de puesto."]
+          NL: ["Entorpece el trabajo del equipo."]
+      - id: B14
+        anexo_b: 14
+        texto: "Brinda un trato cordial y respetuoso a las personas con quienes interactúa."
+        detalle: "Incluye el trato a pasajeros y usuarios (migrado desde las pautas técnicas)."
+        anclas: {L: "Trato cordial y respetuoso siempre.", ED: "Trato correcto con lapsos de impaciencia o frialdad.", NL: "Trato descortés, hostil o discriminatorio."}
+        comentarios:
+          L: ["Trato cordial y respetuoso con todos."]
+          ED: ["Impaciencia con pasajeros en momentos de alta carga.", "Tono seco con usuarios."]
+          NL: ["Trato descortés o inadecuado a un usuario."]
+  - id: D4
+    nombre: Autorregulación bajo presión
+    icono: "🧠"
+    conductas:
+      - id: B07
+        anexo_b: 7
+        texto: "Controla sus emociones al ejecutar una función bajo presión dispuesta por el instructor."
+        detalle: ""
+        anclas: {L: "Mantiene la calma y el procedimiento bajo presión.", ED: "Se altera pero retoma el control con apoyo.", NL: "Pierde el control o abandona la tarea."}
+        comentarios:
+          L: ["Mantiene la calma bajo presión."]
+          ED: ["Se alteró bajo presión y recuperó el control.", "Pierde el hilo del procedimiento cuando lo apuran."]
+          NL: ["Perdió el control durante el ejercicio."]
+      - id: B11
+        anexo_b: 11
+        texto: "Revisa de manera crítica su desempeño cuando comete un error."
+        detalle: ""
+        anclas: {L: "Reconoce el error, lo analiza y corrige por sí mismo.", ED: "Reconoce el error cuando se le señala.", NL: "Niega o culpa a otros."}
+        comentarios:
+          L: ["Reconoce y corrige sus errores con madurez."]
+          ED: ["Reconoce el error solo cuando se le señala."]
+          NL: ["Niega el error o lo atribuye a otros."]
+  - id: D5
+    nombre: Disposición al aprendizaje
+    icono: "📈"
+    conductas:
+      - id: B02
+        anexo_b: 2
+        texto: "Demuestra esfuerzos para mejorar su rendimiento."
+        detalle: ""
+        anclas: {L: "Aplica las correcciones y mejora turno a turno.", ED: "Mejora lentamente o de forma irregular.", NL: "Repite los mismos errores sin intentar corregir."}
+        comentarios:
+          L: ["Mejora visible respecto de turnos anteriores."]
+          ED: ["Mejora irregular entre turnos."]
+          NL: ["Repite errores ya corregidos."]
+      - id: B12
+        anexo_b: 12
+        texto: "Muestra interés por aprender."
+        detalle: ""
+        anclas: {L: "Pregunta, practica y busca ejemplos por iniciativa.", ED: "Interés ante estímulo del instructor.", NL: "Indiferencia al aprendizaje."}
+        comentarios:
+          L: ["Hace preguntas pertinentes y busca practicar."]
+          ED: ["Muestra interés solo cuando se le motiva."]
+          NL: ["Indiferente frente a la instrucción."]
+      - id: B13
+        anexo_b: 13
+        texto: "Acepta las sugerencias de los instructores."
+        detalle: ""
+        anclas: {L: "Recibe la corrección y la aplica de inmediato.", ED: "Acepta la corrección pero tarda en aplicarla.", NL: "Rechaza o discute las indicaciones."}
+        comentarios:
+          L: ["Aplica de inmediato las sugerencias recibidas."]
+          ED: ["Tarda en incorporar las correcciones."]
+          NL: ["Rechaza las indicaciones del instructor."]
+
+# Comentarios rápidos del turno (aparecen como botones al registrar una observación libre)
+observaciones_rapidas:
+  positivas: ["Destacado en el puesto", "Ayuda a un compañero", "Pregunta pertinente", "Iniciativa", "Excelente trato al usuario"]
+  mejora: ["Reforzar procedimiento", "Requiere más práctica", "Llegó sin material/uniforme", "Se distrae", "Necesita seguimiento"]
+  seguridad: ["Omitió un paso crítico", "Actuó fuera del procedimiento", "No pidió autorización"]
+
+# Catálogo de incidentes (Hoja de Vida). La gravedad final la define el instructor al registrarlo.
+# `conducta` vincula el incidente con la conducta que se marca automáticamente en «No logrado».
+incidentes:
+  - {id: INC01, texto: "Abandona el puesto sin autorización",                          sugerida: leve,      conducta: B03}
+  - {id: INC02, texto: "Usa celular o dispositivo personal sin autorización",           sugerida: leve,      conducta: B04}
+  - {id: INC03, texto: "Graba o fotografía instalaciones, personas o procedimientos",   sugerida: grave,     conducta: null}
+  - {id: INC04, texto: "Presentación personal o uniforme fuera de norma",                sugerida: leve,      conducta: B01}
+  - {id: INC05, texto: "No porta credencial institucional visible",                      sugerida: leve,      conducta: B01}
+  - {id: INC06, texto: "Altera rotaciones o secuencias asignadas",                       sugerida: leve,      conducta: B04}
+  - {id: INC07, texto: "No acata una instrucción del instructor",                       sugerida: grave,     conducta: B13}
+  - {id: INC08, texto: "Falta de respeto a instructor, pares o usuarios",               sugerida: grave,     conducta: B14}
+  - {id: INC09, texto: "Pérdida de control emocional",                                   sugerida: leve,      conducta: B07}
+  - {id: INC10, texto: "Error operacional que compromete la seguridad",                  sugerida: grave,     conducta: B04}
+  - {id: INC11, texto: "Acoso, hostigamiento, violencia o discriminación",               sugerida: gravisima, conducta: B14}
+  - {id: INC12, texto: "Consumo, porte o influencia de alcohol, drogas u otras sustancias", sugerida: gravisima, conducta: null}
+  - {id: INC99, texto: "Otro (describir)",                                               sugerida: leve,      conducta: null}
+gravedades: [leve, grave, gravisima]
+alerta_inmediata_desde: grave     # incidentes de esta gravedad o mayor disparan correo de alerta vía Make
+
+# Catálogo de reconocimientos (felicitaciones)
+felicitaciones:
+  - {id: FEL01, texto: "Detección destacada (imagen o inspección)"}
+  - {id: FEL02, texto: "Iniciativa y proactividad"}
+  - {id: FEL03, texto: "Apoyo a compañeros"}
+  - {id: FEL04, texto: "Excelente atención al pasajero o usuario"}
+  - {id: FEL05, texto: "Resolución destacada de una situación operativa"}
+  - {id: FEL06, texto: "Puntualidad y presentación ejemplares"}
+  - {id: FEL07, texto: "Aporte al aprendizaje del grupo"}
+  - {id: FEL99, texto: "Otro (describir)"}
+
+# Estados de asistencia del turno
+asistencia_estados:
+  - {clave: presente,    etiqueta: "Presente",    cuenta_asistencia: true,  color: "#1f9d55"}
+  - {clave: atraso,      etiqueta: "Atraso",      cuenta_asistencia: true,  color: "#e0a100", cuenta_atraso: true}
+  - {clave: ausente,     etiqueta: "Ausente",     cuenta_asistencia: false, color: "#d64545"}
+  - {clave: justificado, etiqueta: "Justificado", cuenta_asistencia: false, color: "#6b7280"}
+  - {clave: retirado,    etiqueta: "Retiro anticipado", cuenta_asistencia: true, color: "#8b5cf6"}
