@@ -1,0 +1,80 @@
+id: M6
+nombre: Inspección de pasajeros y equipaje de mano
+eval_manual: 6
+estado: vigente
+pauta_origen: "Pauta «Módulo V» · 20 descriptores · 80 pts · escala D/C/B/DF/I (4–0)"
+contexto: "PCS (Puestos de Control de Seguridad)"
+competencias:
+  - id: C1
+    nombre: Detector de metales tipo pórtico
+    resultado: "Operar los equipos detectores disponibles en los PCS."
+    indicadores:
+      - {id: M6.1.1, tipo: procedimiento, critico: true, origen: [P5-1], texto: "Verifica la activación de las alarmas del pórtico, revisando los sectores que marca el detector.", observa: "Resuelve cada alarma; no deja pasar con alarma sin resolver."}
+      - {id: M6.1.2, tipo: comunicacion, origen: [P5-2], texto: "Instruye al pasajero para que se retire los objetos metálicos que interfieren con la inspección.", observa: "Instrucción clara y completa antes de cruzar el pórtico."}
+    comentarios:
+      mejorar: ["Resolver todas las alarmas antes de dejar avanzar al pasajero.", "Dar la instrucción completa antes del pórtico."]
+      destacar: ["Manejo fluido de las alarmas del pórtico."]
+  - id: C2
+    nombre: Detector de metales tipo manual
+    resultado: "Aplicar procedimientos de inspección con detector manual."
+    indicadores:
+      - {id: M6.2.1, tipo: procedimiento, critico: true, origen: [P5-3], texto: "Inspecciona con el detector de metales manual cumpliendo lo dispuesto en el Anexo E del PRO 17 00.", observa: "Sigue la secuencia del Anexo E sin desviaciones."}
+      - {id: M6.2.2, tipo: procedimiento, critico: true, origen: [P5-4], texto: "Comprueba visual y físicamente cada alarma que indica el detector, de manera exhaustiva.", observa: "Ninguna alarma queda sin verificar."}
+      - {id: M6.2.3, tipo: procedimiento, origen: [P5-5], texto: "Revisa los elementos detectados y los elementos externos (gorros, abrigos, billetera, etc.) que motivaron la alarma.", observa: "Revisa lo detectado y las prendas externas."}
+    comentarios:
+      mejorar: ["Seguir la secuencia del Anexo E sin saltarse pasos.", "Verificar físicamente cada alarma.", "Revisar prendas externas al detectar alarma."]
+      destacar: ["Inspección exhaustiva con detector manual."]
+  - id: C3
+    nombre: Revisión física de personas
+    resultado: "Aplicar procedimientos de revisión física, incluida la revisión de personas con necesidades especiales."
+    indicadores:
+      - {id: M6.3.1, tipo: procedimiento, critico: true, situacional: true, origen: [P5-6], texto: "Inspecciona a personas en silla de ruedas cumpliendo lo dispuesto en el Apéndice F del PRO 17 00.", observa: "Si no se presenta en el turno, marcar «No se presentó» y simular."}
+      - {id: M6.3.2, tipo: procedimiento, critico: true, origen: [P5-7], texto: "Solicita el consentimiento del pasajero o usuario antes de realizar la revisión física.", observa: "Pide y espera el consentimiento antes de tocar."}
+      - {id: M6.3.3, tipo: procedimiento, critico: true, origen: [P5-8], texto: "Realiza la revisión física (aleatoria) en la secuencia establecida: frente/torso con dorso de las manos; luego espalda, brazos, piernas y pies con la palma.", observa: "Respeta orden, zonas y tipo de barrido."}
+      - {id: M6.3.4, tipo: procedimiento, origen: [P5-9], texto: "Revisa los elementos detectados y los elementos externos (gorros, abrigos, billetera, etc.) que surgieron en la revisión física.", observa: "Repetido con M6.2.3 en la pauta original; aquí aplica al contexto de revisión física."}
+    comentarios:
+      mejorar: ["Pedir siempre el consentimiento antes de la revisión física.", "Mantener el orden: torso con dorso de manos, luego espalda y extremidades con la palma.", "Revisar el procedimiento para sillas de ruedas (Apéndice F)."]
+      destacar: ["Revisión física respetuosa y completa."]
+  - id: C4
+    nombre: Revisión de equipaje de mano
+    resultado: "Aplicar procedimientos de revisión de equipaje."
+    indicadores:
+      - {id: M6.4.1, tipo: procedimiento, critico: true, origen: [P5-10], texto: "Revisa físicamente el equipaje hasta encontrar todos los elementos solicitados, sin omitir espacios, hasta tener certeza de que no porta elementos peligrosos o prohibidos.", observa: "Bolsillos, divisiones, fondos falsos, objetos dentro de objetos."}
+      - {id: M6.4.2, tipo: procedimiento, origen: [P5-11], texto: "Inspecciona el equipaje para verificar que el elemento objeto de la búsqueda sea el correcto.", observa: "Confirma que lo hallado corresponde a lo que indicó la imagen."}
+    comentarios:
+      mejorar: ["Revisar todos los compartimientos del equipaje.", "Confirmar el elemento antes de cerrar la revisión."]
+      destacar: ["Revisión de equipaje minuciosa y ordenada."]
+  - id: C5
+    nombre: Normativa y tratamiento de elementos prohibidos
+    resultado: "Conocer procedimientos y normativa aplicables a lo que los pasajeros transportan en su equipaje."
+    indicadores:
+      - {id: M6.5.1, tipo: conocimiento, origen: [P5-12, P5-16], texto: "Explica los procedimientos y la normativa aplicables al transporte de armas, piezas o partes de armas y gases de defensa.", observa: "Fusiona dos descriptores repetidos de la pauta original (armas y gases de defensa)."}
+      - {id: M6.5.2, tipo: conocimiento, origen: [P5-13], texto: "Explica los procedimientos y la normativa aplicables a los elementos cortopunzantes.", observa: "Distingue permitidos, retenidos y prohibidos."}
+      - {id: M6.5.3, tipo: conocimiento, origen: [P5-14], texto: "Explica los procedimientos y la normativa aplicables a las mercancías peligrosas.", observa: "Reconoce categorías y acción a seguir."}
+      - {id: M6.5.4, tipo: conocimiento, critico: true, origen: [P5-15], texto: "Explica el procedimiento ante elementos que pueden ser explosivos o partes para armar un IED.", observa: "Acciones inmediatas, aislamiento y aviso."}
+    comentarios:
+      mejorar: ["Repasar qué es permitido, retenido y prohibido.", "Memorizar la acción inmediata ante un posible IED."]
+      destacar: ["Dominio normativo claro y aplicado a casos."]
+  - id: C6
+    nombre: Operación de máquina de rayos X
+    resultado: "Operar la máquina de rayos X e interpretar imágenes de equipaje de mano."
+    indicadores:
+      - {id: M6.6.1, tipo: procedimiento, origen: [P5-17], texto: "Opera el teclado de la consola de rayos X y explica el funcionamiento de las funciones consultadas (el instructor pregunta 4).", observa: "Funciones posibles: solo orgánico, solo inorgánico, super realce, alta penetración, blanco y negro, negativo, zoom, X-plore, variación de absorción, revisión de equipajes anteriores, rechazo, teclas de prioridad, funciones automáticas."}
+      - {id: M6.6.2, tipo: analisis_imagen, critico: true, origen: [P5-18], texto: "Reconoce los elementos permitidos, prohibidos y peligrosos en el equipaje que inspecciona en pantalla.", observa: "Sin falsos negativos."}
+    comentarios:
+      mejorar: ["Practicar las funciones de realce de imagen.", "Revisar cada imagen completa antes de liberar el equipaje."]
+      destacar: ["Detección sobresaliente en pantalla.", "Uso experto de las herramientas de la consola."]
+  - id: C7
+    nombre: Atención al pasajero
+    resultado: "Aplicar el protocolo de atención durante la inspección."
+    indicadores:
+      - {id: M6.7.1, tipo: comunicacion, origen: [P5-19], texto: "Aplica el protocolo de atención al pasajero (saludo, instrucción clara e información del procedimiento).", observa: "Protocolo completo en cada interacción."}
+    comentarios:
+      mejorar: ["Informar al pasajero qué se le hará y por qué."]
+      destacar: ["Atención empática y ordenada."]
+migrados_a_conductual:
+  - {origen: P5-20, texto: "Mantiene un trato cortés y amable con pasajeros y usuarios.", destino: "D3 (B14)"}
+notas_diseno:
+  - "P5-5 y P5-9 estaban repetidos; se separan por contexto (detector manual / revisión física)."
+  - "P5-12 y P5-16 (armas / gases de defensa) estaban repetidos; se fusionan en M6.5.1."
+  - "Evaluación de PCS habilitada desde el turno 11 (regla de negocio); el instrumento es el mismo en cada intento."

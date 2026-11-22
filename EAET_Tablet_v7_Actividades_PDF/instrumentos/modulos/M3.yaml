@@ -1,0 +1,50 @@
+id: M3
+nombre: Inspección de personas y vehículos
+eval_manual: 3
+estado: vigente
+pauta_origen: "Pauta «Módulo II» · 12 descriptores · 24 pts · escala L/ML/NL"
+contexto: "PCA (Puestos de Control de Acceso)"
+competencias:
+  - id: C1
+    nombre: Control de identidad y acreditación
+    resultado: "Fiscalizar el ingreso y tránsito de usuarios y vehículos hacia zonas de seguridad restringida."
+    indicadores:
+      - {id: M3.1.1, tipo: conocimiento, origen: [P2-7], texto: "Identifica el tipo de usuario a partir de la credencial TICA presentada.", observa: "Se le entregan 2–3 credenciales distintas; nombra tipo de usuario sin consultar."}
+      - {id: M3.1.2, tipo: procedimiento, critico: true, origen: [P2-8], texto: "Verifica que las zonas habilitadas en la credencial TICA correspondan al lugar donde se fiscaliza.", observa: "Contrasta zona de la credencial con el PCA; rechaza cuando no corresponde."}
+      - {id: M3.1.3, tipo: procedimiento, critico: true, origen: [P2-9], texto: "Fiscaliza los datos del PAV y los contrasta con el vehículo y el conductor antes de autorizar el ingreso.", observa: "Revisa vigencia y datos del PAV contra el vehículo real y la persona."}
+      - {id: M3.1.4, tipo: procedimiento, critico: true, origen: [P2-10], texto: "Fiscaliza los documentos que debe portar cada usuario para ingresar a la zona de seguridad restringida.", observa: "Solicita y revisa todos los documentos exigidos; no autoriza con documentación incompleta."}
+    comentarios:
+      mejorar: ["Contrastar siempre la zona de la credencial con el punto de control.", "Revisar la vigencia antes de autorizar.", "No consultar al instructor para decidir un ingreso."]
+      destacar: ["Detectó una credencial que no correspondía a la zona.", "Revisión documental ordenada y sin omisiones."]
+  - id: C2
+    nombre: Inspección de personas y vehículos
+    resultado: "Inspeccionar usuarios, vehículos y sus pertenencias que acceden a zonas restringidas."
+    indicadores:
+      - {id: M3.2.1, tipo: procedimiento, critico: true, origen: [P2-5], texto: "Ejecuta la secuencia completa con el detector de metales manual a los usuarios.", observa: "Secuencia completa, sin saltar zonas del cuerpo; verifica cada alarma."}
+      - {id: M3.2.2, tipo: procedimiento, critico: true, origen: [P2-6], texto: "Ejecuta la secuencia completa de revisión vehicular con espejo.", observa: "Revisa todas las zonas del vehículo con el espejo sin omitir ninguna."}
+      - {id: M3.2.3, tipo: procedimiento, critico: true, origen: [P2-3], texto: "Controla los elementos y materiales que transporta el vehículo antes de permitir su ingreso.", observa: "Pide y verifica la carga declarada; no deja ingresar elementos sin control."}
+      - {id: M3.2.4, tipo: conocimiento, origen: [P2-12], texto: "Indica los tipos de vehículos que pueden transitar por la zona señalada por el instructor.", observa: "El instructor nombra una zona; responde qué vehículos pueden circular."}
+    comentarios:
+      mejorar: ["Completar la secuencia del detector sin saltar zonas.", "Usar el espejo en todo el contorno y bajos del vehículo.", "Verificar cada alarma antes de continuar."]
+      destacar: ["Secuencia de revisión vehicular impecable.", "Hallazgo oportuno durante la inspección."]
+  - id: C3
+    nombre: Procedimientos especiales y medios tecnológicos
+    resultado: "Aplicar controles especiales y operar los medios disponibles en el PCA."
+    indicadores:
+      - {id: M3.3.1, tipo: procedimiento, critico: true, situacional: true, origen: [P2-4], texto: "Ejecuta el procedimiento de ingreso de ambulancias, valores o aprovisionamiento a la zona de seguridad restringida.", observa: "Si no se presenta en el turno, marcar «No se presentó» y simular en el siguiente."}
+      - {id: M3.3.2, tipo: conocimiento, origen: [P2-1], texto: "Explica el funcionamiento de los medios tecnológicos disponibles en los PCA.", observa: "Nombra cada equipo del PCA y explica para qué sirve y cómo se usa."}
+    comentarios:
+      mejorar: ["Repasar el procedimiento de ingreso de ambulancias y valores.", "Reforzar el uso de los equipos del PCA."]
+      destacar: ["Explicó los equipos con claridad y ejemplos."]
+  - id: C4
+    nombre: Registro y comunicación con el usuario
+    resultado: "Registrar la fiscalización e informar al usuario de forma clara."
+    indicadores:
+      - {id: M3.4.1, tipo: registro, origen: [P2-2], texto: "Completa los registros y formularios de fiscalización del PCA sin omisiones.", observa: "Formulario completo, legible, sin enmendaduras."}
+      - {id: M3.4.2, tipo: comunicacion, origen: [P2-11], texto: "Informa al usuario el procedimiento que aplicará y solicita su colaboración con lenguaje claro y cortés.", observa: "Explica antes de actuar. (El trato general va en la pauta conductual.)"}
+    comentarios:
+      mejorar: ["Explicar al usuario lo que se hará antes de hacerlo.", "Completar todos los campos del formulario."]
+      destacar: ["Comunicación clara y tranquila con el usuario."]
+migrados_a_conductual: []
+notas_diseno:
+  - "P2-11 «Demuestra buen trato» se reformuló como indicador procedimental de comunicación (M3.4.2); el trato general se evalúa en la pauta conductual (D3)."

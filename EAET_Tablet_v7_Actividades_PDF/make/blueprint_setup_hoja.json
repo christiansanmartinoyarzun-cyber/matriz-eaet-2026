@@ -1,0 +1,67 @@
+{
+  "name": "EAET setup (borrar)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-sheets:makeAPICall",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "url": "/spreadsheets/ID_DEL_LIBRO_DE_GOOGLE_SHEETS/values:batchClear",
+        "method": "POST",
+        "headers": [],
+        "qs": [],
+        "body": "{\"ranges\":[\"eventos!A2:K\",\"evaluaciones!A2:L\",\"incidentes!A2:I\",\"hoja_vida!A2:AA\"]}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "google-sheets:makeAPICall",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "url": "/spreadsheets/ID_DEL_LIBRO_DE_GOOGLE_SHEETS/values:batchUpdate",
+        "method": "POST",
+        "headers": [],
+        "qs": [],
+        "body": "{\"valueInputOption\":\"USER_ENTERED\",\"data\":[{\"range\":\"hoja_vida_actual!A2\",\"values\":[[\"=IFERROR(SORTN(SORT(FILTER(hoja_vida!A:AA;hoja_vida!C:C<>\\\"\\\";ROW(hoja_vida!C:C)>1);FILTER(ROW(hoja_vida!C:C);hoja_vida!C:C<>\\\"\\\";ROW(hoja_vida!C:C)>1);FALSE);9^9;2;3;TRUE);\\\"\\\")\"]]},{\"range\":\"ficha!B4:B30\",\"values\":[[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A4;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A5;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A6;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A7;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A8;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A9;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A10;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A11;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A12;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A13;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A14;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A15;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A16;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A17;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A18;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A19;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A20;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A21;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A22;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A23;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A24;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A25;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A26;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A27;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A28;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A29;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"],[\"=IFERROR(INDEX(hoja_vida_actual!$A:$AA;MATCH($B$1;hoja_vida_actual!$C:$C;0);MATCH($A30;hoja_vida_actual!$A$1:$AA$1;0));\\\"\\\")\"]]},{\"range\":\"ficha!A34\",\"values\":[[\"=ARRAYFORMULA(hoja_vida!A1:AA1)\"]]},{\"range\":\"ficha!A35\",\"values\":[[\"=IFERROR(FILTER(hoja_vida!A:AA;hoja_vida!C:C=$B$1;ROW(hoja_vida!C:C)>1);\\\"Sin registros todavía\\\")\"]]}]}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us2.make.com"
+  }
+}

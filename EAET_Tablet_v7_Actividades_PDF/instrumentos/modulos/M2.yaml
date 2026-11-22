@@ -1,0 +1,40 @@
+id: M2
+nombre: Fiscalización · control y monitoreo de seguridad de las instalaciones
+eval_manual: 2
+estado: borrador
+pauta_origen: "SIN PAUTA ADJUNTA (la Pauta «Módulo I» no fue entregada). Borrador reconstruido sin CCTV (se eliminó del programa porque depende de cada aeródromo) a partir de los puestos FISCA T1 / FISCA T2 del Excel de programación; validar y reemplazar con la pauta oficial."
+contexto: "Puestos FISCA T1 y FISCA T2 (Terminal 1 Nacional y Terminal 2 Internacional)"
+competencias:
+  - id: C1
+    nombre: Control de accesos y vigilancia del terminal
+    resultado: "Vigilar y controlar los accesos y las áreas del terminal asignado."
+    indicadores:
+      - {id: M2.1.1, tipo: procedimiento, origen: [], texto: "Ejecuta la ronda de vigilancia del terminal asignado (T1 o T2) sin omitir puntos de control ni accesos.", observa: "BORRADOR. Recorre todos los puntos de la ronda en orden y sin ayuda."}
+      - {id: M2.1.2, tipo: decision, critico: true, origen: [], texto: "Detecta y describe correctamente las situaciones anómalas (personas, vehículos, objetos o accesos fuera de procedimiento).", observa: "BORRADOR. Detecta eventos preparados por el instructor o reales y los describe con precisión."}
+      - {id: M2.1.3, tipo: comunicacion, critico: true, origen: [], texto: "Comunica las novedades al supervisor o centro de control con un mensaje claro, oportuno y completo (qué, dónde, cuándo).", observa: "BORRADOR."}
+    comentarios:
+      mejorar: ["Recorrer todos los puntos de la ronda.", "Informar qué, dónde y cuándo."]
+      destacar: ["Detectó oportunamente una situación anómala."]
+  - id: C2
+    nombre: Fiscalización de instalaciones
+    resultado: "Controlar las instalaciones y el perímetro asignados."
+    indicadores:
+      - {id: M2.2.1, tipo: procedimiento, origen: [], texto: "Ejecuta la ronda de fiscalización del área asignada sin omitir puntos de control.", observa: "BORRADOR."}
+      - {id: M2.2.2, tipo: procedimiento, origen: [], texto: "Verifica el estado de barreras, cercos, puertas y cerraduras y reporta las fallas.", observa: "BORRADOR."}
+      - {id: M2.2.3, tipo: procedimiento, critico: true, situacional: true, origen: [], texto: "Aborda a una persona o vehículo no autorizado en zona restringida aplicando el procedimiento y dando aviso.", observa: "BORRADOR. Si no ocurre, simular el caso."}
+    comentarios:
+      mejorar: ["Completar todos los puntos de la ronda.", "Reportar cada falla detectada en las instalaciones."]
+      destacar: ["Ronda completa y ordenada."]
+  - id: C3
+    nombre: Registro, normativa y respuesta
+    resultado: "Registrar novedades y responder ante hallazgos."
+    indicadores:
+      - {id: M2.3.1, tipo: registro, origen: [], texto: "Registra las novedades en el formulario del puesto, completo y sin enmendaduras.", observa: "BORRADOR."}
+      - {id: M2.3.2, tipo: decision, critico: true, situacional: true, origen: [], texto: "Aplica el procedimiento de respuesta ante un hallazgo o incidente (aviso, resguardo y seguimiento).", observa: "BORRADOR."}
+      - {id: M2.3.3, tipo: conocimiento, origen: [], texto: "Explica las disposiciones normativas de control de acceso y protección de instalaciones que aplican a su puesto.", observa: "BORRADOR."}
+    comentarios:
+      mejorar: ["Completar el registro sin dejar campos vacíos.", "Repasar el procedimiento de respuesta ante hallazgos."]
+      destacar: ["Registro impecable y respuesta ordenada."]
+migrados_a_conductual: []
+notas_diseno:
+  - "BORRADOR: sin la pauta del Módulo I los indicadores son una propuesta para completar con los contenidos de la Unidad II. El puesto CCTV se eliminó del programa 2027; la competencia C1 se reconstruyó como vigilancia y control de accesos en los terminales (FISCA T1 / T2)."
